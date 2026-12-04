@@ -1,0 +1,110 @@
+{
+ "note": "Дэлгэц бүрийн spec JSON + PNG. Утга бүр Figma-гийн plugin-оос шууд гарсан.",
+ "screens": [
+  {
+   "id": "00-landing",
+   "title": "00 Нүүр хуудас (landing)",
+   "spec": "screens/00-landing.json",
+   "png": "docs/design/png/00 Нүүр хуудас (landing).png",
+   "spec_path": "docs/design/spec/screens/00-landing.json"
+  },
+  {
+   "id": "01-search",
+   "title": "01 Хайлтын үр дүн (жагсаалт + газрын зураг)",
+   "spec": "screens/01-search.json",
+   "png": "docs/design/png/01 Хайлтын үр дүн (жагсаалт + газрын зураг).png",
+   "spec_path": "docs/design/spec/screens/01-search.json"
+  },
+  {
+   "id": "02-map",
+   "title": "02 Газрын зураг дээр зар харах",
+   "spec": "screens/02-map.json",
+   "png": "docs/design/png/02 Газрын зураг дээр зар харах.png",
+   "spec_path": "docs/design/spec/screens/02-map.json"
+  },
+  {
+   "id": "03-listing-detail",
+   "title": "03 Зарын дэлгэрэнгүй (түрээс)",
+   "spec": "screens/03-listing-detail.json",
+   "png": "docs/design/png/03 Зарын дэлгэрэнгүй (түрээс).png",
+   "spec_path": "docs/design/spec/screens/03-listing-detail.json"
+  },
+  {
+   "id": "04-rental-request-modal",
+   "title": "04 Түрээсийн хүсэлт илгээх (модал)",
+   "spec": "screens/04-rental-request-modal.json",
+   "png": "docs/design/png/04 Түрээсийн хүсэлт илгээх (модал).png",
+   "spec_path": "docs/design/spec/screens/04-rental-request-modal.json"
+  },
+  {
+   "id": "05-compare",
+   "title": "05 Зар харьцуулах",
+   "spec": "screens/05-compare.json",
+   "png": "docs/design/png/05 Зар харьцуулах.png",
+   "spec_path": "docs/design/spec/screens/05-compare.json"
+  },
+  {
+   "id": "06-saved",
+   "title": "06 Хадгалсан зар, хайлт",
+   "spec": "screens/06-saved.json",
+   "png": "docs/design/png/06 Хадгалсан зар, хайлт.png",
+   "spec_path": "docs/design/spec/screens/06-saved.json"
+  },
+  {
+   "id": "07-login",
+   "title": "07 Нэвтрэх",
+   "spec": "screens/07-login.json",
+   "png": "docs/design/png/07 Нэвтрэх.png",
+   "spec_path": "docs/design/spec/screens/07-login.json"
+  },
+  {
+   "id": "08-register",
+   "title": "08 Бүртгэл үүсгэх",
+   "spec": "screens/08-register.json",
+   "png": "docs/design/png/08 Бүртгэл үүсгэх.png",
+   "spec_path": "docs/design/spec/screens/08-register.json"
+  },
+  {
+   "id": "09-listing-new",
+   "title": "09 Шинэ зар нийтлэх",
+   "spec": "screens/09-listing-new.json",
+   "png": "docs/design/png/09 Шинэ зар нийтлэх.png",
+   "spec_path": "docs/design/spec/screens/09-listing-new.json"
+  },
+  {
+   "id": "10-owner-dashboard",
+   "title": "10 Ирсэн хүсэлт, миний зарууд (эзэмшигч)",
+   "spec": "screens/10-owner-dashboard.json",
+   "png": "docs/design/png/10 Ирсэн хүсэлт, миний зарууд (эзэмшигч).png",
+   "spec_path": "docs/design/spec/screens/10-owner-dashboard.json"
+  },
+  {
+   "id": "11-chat",
+   "title": "11 Мессеж",
+   "spec": "screens/11-chat.json",
+   "png": "docs/design/png/11 Мессеж.png",
+   "spec_path": "docs/design/spec/screens/11-chat.json"
+  },
+  {
+   "id": "12-notifications",
+   "title": "12 Мэдэгдэл",
+   "spec": "screens/12-notifications.json",
+   "png": "docs/design/png/12 Мэдэгдэл.png",
+   "spec_path": "docs/design/spec/screens/12-notifications.json"
+  },
+  {
+   "id": "13-profile",
+   "title": "13 Профайл",
+   "spec": "screens/13-profile.json",
+   "png": "docs/design/png/13 Профайл.png",
+   "spec_path": "docs/design/spec/screens/13-profile.json"
+  },
+  {
+   "id": "14-review-modal",
+   "title": "14 Үнэлгээ үлдээх (модал)",
+   "spec": "screens/14-review-modal.json",
+   "png": "docs/design/png/14 Үнэлгээ үлдээх (модал).png",
+   "spec_path": "docs/design/spec/screens/14-review-modal.json"
+  }
+ ]
+}

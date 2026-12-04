@@ -1,0 +1,1740 @@
+{
+ "screen": "00 Нүүр хуудас (landing)",
+ "id": "00-landing",
+ "png": "docs/design/png/00 Нүүр хуудас (landing).png",
+ "frame": {
+  "w": 1440,
+  "h": "auto (scroll)"
+ },
+ "root": {
+  "type": "frame",
+  "name": "00 Нүүр хуудас (landing)",
+  "layout": {
+   "dir": "col"
+  },
+  "size": {
+   "w": 1440,
+   "h": "hug"
+  },
+  "bg": "bg",
+  "overflow": "hidden",
+  "children": [
+   {
+    "type": "frame",
+    "name": "hero",
+    "size": {
+     "w": "fill",
+     "h": 640
+    },
+    "bg": {
+     "photo": "city1"
+    },
+    "overflow": "hidden",
+    "children": [
+     {
+      "type": "rect",
+      "name": "shade",
+      "size": {
+       "w": 1440,
+       "h": 640
+      },
+      "bg": {
+       "gradient": [
+        {
+         "color": "navy",
+         "alpha": 0.55
+        },
+        {
+         "color": "navy",
+         "alpha": 0.85
+        }
+       ],
+       "dir": "top→bottom"
+      },
+      "abs": {
+       "x": 0,
+       "y": 0
+      }
+     },
+     {
+      "type": "component",
+      "component": "header",
+      "hidden": [
+       "nav/Харьцуулах",
+       "nav/Хадгалсан",
+       "nav/Мессеж",
+       "bell",
+       "user-menu"
+      ],
+      "variant": "transparent (hero дээр, цагаан текст)"
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 18,
+       "align": "center"
+      },
+      "size": {
+       "w": 900,
+       "h": "hug"
+      },
+      "abs": {
+       "x": 270,
+       "y": 150
+      },
+      "children": [
+       {
+        "type": "component",
+        "component": "badge/blue",
+        "texts": {
+         "label": "Улаанбаатар · 2 400+ идэвхтэй зар"
+        }
+       },
+       {
+        "type": "text",
+        "text": "Дараагийн гэрээ нэгж үнээр нь харьцуулж олоорой",
+        "font": {
+         "size": 52,
+         "weight": 700
+        },
+        "color": "surface",
+        "lineHeight": "112%",
+        "letterSpacing": "-3%",
+        "align": "center",
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "text",
+        "text": "Түрээсийн болон худалдах зарыг газрын зураг дээр харж, ₮/м²-ээр нь шууд жишээрэй.",
+        "font": {
+         "size": 18,
+         "weight": 400
+        },
+        "color": "border",
+        "align": "center"
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "hero-search",
+      "layout": {
+       "dir": "col",
+       "gap": 14,
+       "pad": [
+        20,
+        20,
+        20,
+        20
+       ]
+      },
+      "size": {
+       "w": 980,
+       "h": "hug"
+      },
+      "bg": "surface",
+      "radius": 20,
+      "shadow": "0 20px 50px rgba(15,23,42,0.35)",
+      "abs": {
+       "x": 230,
+       "y": 420
+      },
+      "children": [
+       {
+        "type": "frame",
+        "name": "segmented",
+        "layout": {
+         "dir": "row",
+         "gap": 4,
+         "pad": [
+          4,
+          4,
+          4,
+          4
+         ]
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "surface-2",
+        "radius": 10,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            8,
+            16,
+            8,
+            16
+           ],
+           "justify": "center",
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "bg": "primary",
+          "radius": 8,
+          "children": [
+           {
+            "type": "text",
+            "text": "Түрээс",
+            "font": {
+             "size": 14,
+             "weight": 600
+            },
+            "color": "surface"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            8,
+            16,
+            8,
+            16
+           ],
+           "justify": "center",
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "radius": 8,
+          "children": [
+           {
+            "type": "text",
+            "text": "Худалдах",
+            "font": {
+             "size": 14,
+             "weight": 500
+            },
+            "color": "muted"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 10,
+         "align": "max"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "component",
+          "component": "select",
+          "texts": {
+           "label": "Дүүрэг",
+           "value": "Бүх дүүрэг"
+          },
+          "size": {
+           "w": "fill"
+          }
+         },
+         {
+          "type": "component",
+          "component": "select",
+          "texts": {
+           "label": "Хөрөнгийн төрөл",
+           "value": "Орон сууц"
+          },
+          "size": {
+           "w": "fill"
+          }
+         },
+         {
+          "type": "component",
+          "component": "select",
+          "texts": {
+           "label": "Сарын түрээс",
+           "value": "1–3 сая ₮"
+          },
+          "size": {
+           "w": "fill"
+          }
+         },
+         {
+          "type": "component",
+          "component": "select",
+          "texts": {
+           "label": "Өрөө",
+           "value": "2+"
+          },
+          "size": {
+           "w": "fill"
+          }
+         },
+         {
+          "type": "component",
+          "component": "button/Primary",
+          "texts": {
+           "label": "Хайх"
+          },
+          "icons": [
+           "search"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "layout": {
+     "dir": "col",
+     "gap": 24,
+     "pad": [
+      64,
+      48,
+      24,
+      48
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 8,
+       "align": "max"
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 4
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Шинээр нэмэгдсэн зарууд",
+          "font": {
+           "size": 22,
+           "weight": 700
+          },
+          "color": "text",
+          "letterSpacing": "-1%"
+         },
+         {
+          "type": "text",
+          "text": "Сүүлийн 24 цагт нийтлэгдсэн",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "muted"
+         }
+        ]
+       },
+       {
+        "type": "spacer",
+        "note": "flex: 1"
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Бүгдийг харах",
+          "font": {
+           "size": 14,
+           "weight": 600
+          },
+          "color": "primary"
+         },
+         {
+          "icon": "arrow-right",
+          "size": 16,
+          "color": "primary"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 8
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "frame",
+        "name": "chip",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "pad": [
+          6,
+          12,
+          6,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "primary-50",
+        "border": {
+         "color": "primary",
+         "width": 1
+        },
+        "radius": 999,
+        "children": [
+         {
+          "type": "text",
+          "text": "Бүгд",
+          "font": {
+           "size": 13,
+           "weight": 600
+          },
+          "color": "primary"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "name": "chip",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "pad": [
+          6,
+          12,
+          6,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border-strong",
+         "width": 1
+        },
+        "radius": 999,
+        "children": [
+         {
+          "type": "text",
+          "text": "Орон сууц",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "text-2"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "name": "chip",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "pad": [
+          6,
+          12,
+          6,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border-strong",
+         "width": 1
+        },
+        "radius": 999,
+        "children": [
+         {
+          "type": "text",
+          "text": "Байшин",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "text-2"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "name": "chip",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "pad": [
+          6,
+          12,
+          6,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border-strong",
+         "width": 1
+        },
+        "radius": 999,
+        "children": [
+         {
+          "type": "text",
+          "text": "Оффис",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "text-2"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "name": "chip",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "pad": [
+          6,
+          12,
+          6,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border-strong",
+         "width": 1
+        },
+        "radius": 999,
+        "children": [
+         {
+          "type": "text",
+          "text": "Гэр",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "text-2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 24
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "component",
+        "component": "listing-card",
+        "texts": {
+         "label": "Түрээс",
+         "price": "2 800 000 ₮",
+         "per": "/сар",
+         "ppsqm": "43 750 ₮/м²",
+         "title": "Sky Garden — 2 өрөө байр",
+         "location-text": "Сүхбаатар дүүрэг, 1-р хороо",
+         "rooms": "2 өрөө",
+         "area": "64 м²",
+         "floor": "12/22 давхар",
+         "label_9": "Харьцуулах",
+         "time": "2 цагийн өмнө"
+        },
+        "icons": [
+         "heart-fill"
+        ],
+        "photo": "int1",
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "component",
+        "component": "listing-card",
+        "texts": {
+         "label": "Түрээс",
+         "price": "3 500 000 ₮",
+         "per": "/сар",
+         "ppsqm": "41 176 ₮/м²",
+         "title": "Encanto Town — 3 өрөө",
+         "location-text": "Хан-Уул дүүрэг, 15-р хороо",
+         "rooms": "3 өрөө",
+         "area": "85 м²",
+         "floor": "14/18 давхар",
+         "label_9": "Харьцуулах",
+         "time": "2 өдрийн өмнө"
+        },
+        "photo": "int7",
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "component",
+        "component": "listing-card",
+        "texts": {
+         "label": "Худалдах",
+         "price": "245 000 000 ₮",
+         "ppsqm": "3 920 000 ₮/м²",
+         "title": "River Garden — 2 өрөө байр",
+         "location-text": "Хан-Уул дүүрэг, 11-р хороо",
+         "rooms": "2 өрөө",
+         "area": "62.5 м²",
+         "floor": "8/16 давхар",
+         "label_8": "Харьцуулах",
+         "time": "Өчигдөр"
+        },
+        "photo": "int3",
+        "hidden": [
+         "per"
+        ],
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "component",
+        "component": "listing-card",
+        "texts": {
+         "label": "Түрээс",
+         "price": "2 400 000 ₮",
+         "per": "/сар",
+         "ppsqm": "40 000 ₮/м²",
+         "title": "Гэгээнтэн — 2 өрөө",
+         "location-text": "Сүхбаатар дүүрэг, 8-р хороо",
+         "rooms": "2 өрөө",
+         "area": "60 м²",
+         "floor": "7/16 давхар",
+         "label_9": "Харьцуулах",
+         "time": "1 долоо хоногийн өмнө"
+        },
+        "photo": "int5",
+        "size": {
+         "w": "fill"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "layout": {
+     "dir": "col",
+     "gap": 24,
+     "pad": [
+      40,
+      48,
+      40,
+      48
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 8,
+       "align": "max"
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 4
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Дүүргээр хайх",
+          "font": {
+           "size": 22,
+           "weight": 700
+          },
+          "color": "text",
+          "letterSpacing": "-1%"
+         },
+         {
+          "type": "text",
+          "text": "Дүүрэг бүрийн дундаж ₮/м² (түрээс)",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "muted"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 20
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "image",
+        "photo": "city3",
+        "size": {
+         "w": "fill",
+         "h": 220
+        },
+        "url": "https://images.unsplash.com/photo-1640435084954-837cff81af23?fm=jpg&q=70&w=1200&fit=crop",
+        "radius": 16,
+        "children": [
+         {
+          "type": "rect",
+          "size": {
+           "w": 400,
+           "h": 220
+          },
+          "bg": {
+           "gradient": [
+            {
+             "color": "navy",
+             "alpha": 0
+            },
+            {
+             "color": "navy",
+             "alpha": 0.8
+            }
+           ],
+           "dir": "top→bottom"
+          },
+          "abs": {
+           "x": 0,
+           "y": 0
+          }
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 2
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "abs": {
+           "x": 18,
+           "y": 140
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Сүхбаатар",
+            "font": {
+             "size": 20,
+             "weight": 700
+            },
+            "color": "surface"
+           },
+           {
+            "type": "text",
+            "text": "412 зар · 42 300 ₮/м²",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "border"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "image",
+        "photo": "city2",
+        "size": {
+         "w": "fill",
+         "h": 220
+        },
+        "url": "https://images.unsplash.com/photo-1623266880158-c683344cd073?fm=jpg&q=70&w=1200&fit=crop",
+        "radius": 16,
+        "children": [
+         {
+          "type": "rect",
+          "size": {
+           "w": 400,
+           "h": 220
+          },
+          "bg": {
+           "gradient": [
+            {
+             "color": "navy",
+             "alpha": 0
+            },
+            {
+             "color": "navy",
+             "alpha": 0.8
+            }
+           ],
+           "dir": "top→bottom"
+          },
+          "abs": {
+           "x": 0,
+           "y": 0
+          }
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 2
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "abs": {
+           "x": 18,
+           "y": 140
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Хан-Уул",
+            "font": {
+             "size": 20,
+             "weight": 700
+            },
+            "color": "surface"
+           },
+           {
+            "type": "text",
+            "text": "538 зар · 39 800 ₮/м²",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "border"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "image",
+        "photo": "city4",
+        "size": {
+         "w": "fill",
+         "h": 220
+        },
+        "url": "https://images.unsplash.com/photo-1589441186241-edbf27801f79?fm=jpg&q=70&w=1200&fit=crop",
+        "radius": 16,
+        "children": [
+         {
+          "type": "rect",
+          "size": {
+           "w": 400,
+           "h": 220
+          },
+          "bg": {
+           "gradient": [
+            {
+             "color": "navy",
+             "alpha": 0
+            },
+            {
+             "color": "navy",
+             "alpha": 0.8
+            }
+           ],
+           "dir": "top→bottom"
+          },
+          "abs": {
+           "x": 0,
+           "y": 0
+          }
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 2
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "abs": {
+           "x": 18,
+           "y": 140
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Баянзүрх",
+            "font": {
+             "size": 20,
+             "weight": 700
+            },
+            "color": "surface"
+           },
+           {
+            "type": "text",
+            "text": "466 зар · 31 500 ₮/м²",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "border"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "image",
+        "photo": "night",
+        "size": {
+         "w": "fill",
+         "h": 220
+        },
+        "url": "https://images.unsplash.com/photo-1646700513730-235e99c61bf6?fm=jpg&q=70&w=1200&fit=crop",
+        "radius": 16,
+        "children": [
+         {
+          "type": "rect",
+          "size": {
+           "w": 400,
+           "h": 220
+          },
+          "bg": {
+           "gradient": [
+            {
+             "color": "navy",
+             "alpha": 0
+            },
+            {
+             "color": "navy",
+             "alpha": 0.8
+            }
+           ],
+           "dir": "top→bottom"
+          },
+          "abs": {
+           "x": 0,
+           "y": 0
+          }
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 2
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "abs": {
+           "x": 18,
+           "y": 140
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Баянгол",
+            "font": {
+             "size": 20,
+             "weight": 700
+            },
+            "color": "surface"
+           },
+           {
+            "type": "text",
+            "text": "301 зар · 29 900 ₮/м²",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "border"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "layout": {
+     "dir": "row",
+     "gap": 20,
+     "pad": [
+      40,
+      48,
+      40,
+      48
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 12,
+       "pad": [
+        28,
+        28,
+        28,
+        28
+       ]
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "bg": "surface",
+      "border": {
+       "color": "border",
+       "width": 1
+      },
+      "radius": 16,
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "pad": [
+          12,
+          12,
+          12,
+          12
+         ]
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "primary-50",
+        "radius": 12,
+        "children": [
+         {
+          "icon": "compare",
+          "size": 24,
+          "color": "primary"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "Нэгж үнээр харьцуулах",
+        "font": {
+         "size": 18,
+         "weight": 700
+        },
+        "color": "text"
+       },
+       {
+        "type": "text",
+        "text": "2–4 зарыг ₮/м², дунджаас зөрүүгээр нь зэрэгцүүлж, хамгийн ашигтайг тодруулна.",
+        "font": {
+         "size": 14,
+         "weight": 400
+        },
+        "color": "muted",
+        "lineHeight": "150%",
+        "size": {
+         "w": "fill"
+        }
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 12,
+       "pad": [
+        28,
+        28,
+        28,
+        28
+       ]
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "bg": "surface",
+      "border": {
+       "color": "border",
+       "width": 1
+      },
+      "radius": 16,
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "pad": [
+          12,
+          12,
+          12,
+          12
+         ]
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "primary-50",
+        "radius": 12,
+        "children": [
+         {
+          "icon": "map",
+          "size": 24,
+          "color": "primary"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "Газрын зураг дээр хайх",
+        "font": {
+         "size": 18,
+         "weight": 700
+        },
+        "color": "text"
+       },
+       {
+        "type": "text",
+        "text": "Үнийн тэмдэгтэй pin-ээр бүсээ сонгоод «Энэ бүсэд хайх» дарахад л болно.",
+        "font": {
+         "size": 14,
+         "weight": 400
+        },
+        "color": "muted",
+        "lineHeight": "150%",
+        "size": {
+         "w": "fill"
+        }
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 12,
+       "pad": [
+        28,
+        28,
+        28,
+        28
+       ]
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "bg": "surface",
+      "border": {
+       "color": "border",
+       "width": 1
+      },
+      "radius": 16,
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "pad": [
+          12,
+          12,
+          12,
+          12
+         ]
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "primary-50",
+        "radius": 12,
+        "children": [
+         {
+          "icon": "message",
+          "size": 24,
+          "color": "primary"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "Эзэмшигчтэй шууд чатлах",
+        "font": {
+         "size": 18,
+         "weight": 700
+        },
+        "color": "text"
+       },
+       {
+        "type": "text",
+        "text": "Зар бүрээс эзэмшигчтэй бодит цагт чатлаж, түрээсийн хүсэлт илгээнэ.",
+        "font": {
+         "size": 14,
+         "weight": 400
+        },
+        "color": "muted",
+        "lineHeight": "150%",
+        "size": {
+         "w": "fill"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "layout": {
+     "dir": "row",
+     "pad": [
+      24,
+      48,
+      64,
+      48
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 24,
+       "pad": [
+        40,
+        48,
+        40,
+        48
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "bg": {
+       "gradient": [
+        {
+         "color": "primary",
+         "alpha": 1
+        },
+        {
+         "color": "navy",
+         "alpha": 1
+        }
+       ],
+       "dir": "top→bottom"
+      },
+      "radius": 20,
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 8
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Байраа түрээслүүлэх үү?",
+          "font": {
+           "size": 28,
+           "weight": 700
+          },
+          "color": "surface",
+          "letterSpacing": "-2%"
+         },
+         {
+          "type": "text",
+          "text": "Зараа үнэгүй нийтэлж, ирсэн хүсэлтүүдээ нэг самбараас удирдаарай.",
+          "font": {
+           "size": 16,
+           "weight": 400
+          },
+          "color": "border"
+         }
+        ]
+       },
+       {
+        "type": "component",
+        "component": "button/White",
+        "texts": {
+         "label": "Зар нийтлэх"
+        },
+        "icons": [
+         "plus"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "name": "footer",
+    "layout": {
+     "dir": "col",
+     "gap": 32,
+     "pad": [
+      56,
+      48,
+      32,
+      48
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "bg": "navy",
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 64
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 14
+        },
+        "size": {
+         "w": 340,
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "frame",
+          "name": "logo",
+          "layout": {
+           "dir": "row",
+           "gap": 10,
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "frame",
+            "layout": {
+             "dir": "row",
+             "pad": [
+              8,
+              8,
+              8,
+              8
+             ]
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "radius": 10,
+            "children": [
+             {
+              "icon": "home",
+              "size": 20,
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "layout": {
+             "dir": "col"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "children": [
+             {
+              "type": "text",
+              "text": "Үл хөдлөх",
+              "font": {
+               "size": 17,
+               "weight": 700
+              },
+              "color": "surface",
+              "letterSpacing": "-1%"
+             },
+             {
+              "type": "text",
+              "text": "Зар харьцуулалт",
+              "font": {
+               "size": 11,
+               "weight": 400
+              },
+              "color": "subtle"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Улаанбаатар хотын түрээсийн болон худалдах зарыг нэг дороос хайж, нэгж талбайн үнээр нь шударгаар харьцуулна.",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle",
+          "lineHeight": "150%",
+          "size": {
+           "w": "fill"
+          }
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 12
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Хайх",
+          "font": {
+           "size": 14,
+           "weight": 600
+          },
+          "color": "surface"
+         },
+         {
+          "type": "text",
+          "text": "Түрээсийн зар",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Худалдах зар",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Газрын зураг",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Харьцуулах",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 12
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Эзэмшигчид",
+          "font": {
+           "size": 14,
+           "weight": 600
+          },
+          "color": "surface"
+         },
+         {
+          "type": "text",
+          "text": "Зар нийтлэх",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Миний зарууд",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Ирсэн хүсэлт",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 12
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Тусламж",
+          "font": {
+           "size": 14,
+           "weight": 600
+          },
+          "color": "surface"
+         },
+         {
+          "type": "text",
+          "text": "Түгээмэл асуулт",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Үйлчилгээний нөхцөл",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Нууцлалын бодлого",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "subtle"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "pad": [
+        20,
+        0,
+        0,
+        0
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "border": {
+       "color": "navy-2",
+       "width": 1,
+       "sides": [
+        "top"
+       ]
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "© 2026 Үл хөдлөх · ШУТИС төгсөлтийн ажил",
+        "font": {
+         "size": 13,
+         "weight": 400
+        },
+        "color": "subtle"
+       },
+       {
+        "type": "spacer",
+        "note": "flex: 1"
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "icon": "globe",
+          "size": 16,
+          "color": "subtle"
+         },
+         {
+          "type": "text",
+          "text": "Монгол",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "subtle"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

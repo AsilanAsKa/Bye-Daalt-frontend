@@ -1,0 +1,2355 @@
+{
+ "screen": "09 Шинэ зар нийтлэх",
+ "id": "09-listing-new",
+ "png": "docs/design/png/09 Шинэ зар нийтлэх.png",
+ "frame": {
+  "w": 1440,
+  "h": "auto (scroll)"
+ },
+ "root": {
+  "type": "frame",
+  "name": "09 Шинэ зар нийтлэх",
+  "layout": {
+   "dir": "col"
+  },
+  "size": {
+   "w": 1440,
+   "h": "hug"
+  },
+  "bg": "bg",
+  "overflow": "hidden",
+  "children": [
+   {
+    "type": "component",
+    "component": "header",
+    "size": {
+     "w": "fill"
+    }
+   },
+   {
+    "type": "frame",
+    "name": "content",
+    "layout": {
+     "dir": "row",
+     "gap": 32,
+     "pad": [
+      32,
+      48,
+      48,
+      48
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 6
+      },
+      "size": {
+       "w": 250,
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Зар нийтлэх",
+        "font": {
+         "size": 22,
+         "weight": 700
+        },
+        "color": "text",
+        "letterSpacing": "-1%"
+       },
+       {
+        "type": "text",
+        "text": "Ноорог автоматаар хадгалагдана",
+        "font": {
+         "size": 13,
+         "weight": 400
+        },
+        "color": "muted"
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 12,
+         "pad": [
+          10,
+          12,
+          10,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "radius": 12,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            4,
+            9,
+            4,
+            9
+           ],
+           "justify": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "bg": "success",
+          "radius": 999,
+          "children": [
+           {
+            "icon": "check",
+            "size": 14,
+            "color": "surface"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Төрөл, гарчиг",
+          "font": {
+           "size": 14,
+           "weight": 500
+          },
+          "color": "text"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 12,
+         "pad": [
+          10,
+          12,
+          10,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "radius": 12,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            4,
+            9,
+            4,
+            9
+           ],
+           "justify": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "bg": "success",
+          "radius": 999,
+          "children": [
+           {
+            "icon": "check",
+            "size": 14,
+            "color": "surface"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Үнэ, нөхцөл",
+          "font": {
+           "size": 14,
+           "weight": 500
+          },
+          "color": "text"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 12,
+         "pad": [
+          10,
+          12,
+          10,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "primary-50",
+        "radius": 12,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            4,
+            9,
+            4,
+            9
+           ],
+           "justify": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "bg": "primary",
+          "radius": 999,
+          "children": [
+           {
+            "type": "text",
+            "text": "3",
+            "font": {
+             "size": 12,
+             "weight": 700
+            },
+            "color": "surface"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Үзүүлэлт",
+          "font": {
+           "size": 14,
+           "weight": 600
+          },
+          "color": "text"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 12,
+         "pad": [
+          10,
+          12,
+          10,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "radius": 12,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            4,
+            9,
+            4,
+            9
+           ],
+           "justify": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "bg": "surface-2",
+          "radius": 999,
+          "children": [
+           {
+            "type": "text",
+            "text": "4",
+            "font": {
+             "size": 12,
+             "weight": 700
+            },
+            "color": "muted"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Байршил",
+          "font": {
+           "size": 14,
+           "weight": 500
+          },
+          "color": "muted"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 12,
+         "pad": [
+          10,
+          12,
+          10,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "radius": 12,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            4,
+            9,
+            4,
+            9
+           ],
+           "justify": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "bg": "surface-2",
+          "radius": 999,
+          "children": [
+           {
+            "type": "text",
+            "text": "5",
+            "font": {
+             "size": 12,
+             "weight": 700
+            },
+            "color": "muted"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Тохижилт",
+          "font": {
+           "size": 14,
+           "weight": 500
+          },
+          "color": "muted"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 12,
+         "pad": [
+          10,
+          12,
+          10,
+          12
+         ],
+         "align": "center"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "radius": 12,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "pad": [
+            4,
+            9,
+            4,
+            9
+           ],
+           "justify": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "bg": "surface-2",
+          "radius": 999,
+          "children": [
+           {
+            "type": "text",
+            "text": "6",
+            "font": {
+             "size": 12,
+             "weight": 700
+            },
+            "color": "muted"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Зураг",
+          "font": {
+           "size": 14,
+           "weight": 500
+          },
+          "color": "muted"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 20
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 18,
+         "pad": [
+          28,
+          28,
+          28,
+          28
+         ]
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border",
+         "width": 1
+        },
+        "radius": 18,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 4
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Төрөл, гарчиг",
+            "font": {
+             "size": 19,
+             "weight": 700
+            },
+            "color": "text"
+           },
+           {
+            "type": "text",
+            "text": "Зарын төрлийг нийтэлсний дараа өөрчлөх боломжгүй",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "muted"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 12
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "frame",
+            "layout": {
+             "dir": "row",
+             "gap": 12,
+             "pad": [
+              16,
+              16,
+              16,
+              16
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "fill",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 2
+            },
+            "radius": 14,
+            "children": [
+             {
+              "icon": "key",
+              "size": 22,
+              "color": "primary"
+             },
+             {
+              "type": "frame",
+              "layout": {
+               "dir": "col",
+               "gap": 2
+              },
+              "size": {
+               "w": "hug",
+               "h": "hug"
+              },
+              "children": [
+               {
+                "type": "text",
+                "text": "Түрээслүүлэх",
+                "font": {
+                 "size": 15,
+                 "weight": 600
+                },
+                "color": "text"
+               },
+               {
+                "type": "text",
+                "text": "Сарын түрээстэй",
+                "font": {
+                 "size": 12,
+                 "weight": 400
+                },
+                "color": "muted"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "layout": {
+             "dir": "row",
+             "gap": 12,
+             "pad": [
+              16,
+              16,
+              16,
+              16
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "fill",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 14,
+            "children": [
+             {
+              "icon": "tag",
+              "size": 22,
+              "color": "muted"
+             },
+             {
+              "type": "frame",
+              "layout": {
+               "dir": "col",
+               "gap": 2
+              },
+              "size": {
+               "w": "hug",
+               "h": "hug"
+              },
+              "children": [
+               {
+                "type": "text",
+                "text": "Худалдах",
+                "font": {
+                 "size": 15,
+                 "weight": 600
+                },
+                "color": "text"
+               },
+               {
+                "type": "text",
+                "text": "Нэг удаагийн үнэ",
+                "font": {
+                 "size": 12,
+                 "weight": 400
+                },
+                "color": "muted"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 8,
+           "wrap": true,
+           "rowGap": 8
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Орон сууц",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Байшин",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Гэр",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Оффис",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Худалдааны талбай",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Гараж",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Газар",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "component",
+          "component": "input",
+          "texts": {
+           "label": "Гарчиг (150 тэмдэгт)",
+           "value": "Sky Garden — 2 өрөө байр түрээслүүлнэ"
+          },
+          "size": {
+           "w": "fill"
+          }
+         },
+         {
+          "type": "component",
+          "component": "textarea",
+          "texts": {
+           "label": "Тайлбар",
+           "value": "Их тойруу дагуу байрлах Sky Garden хотхоны 12 давхарт…"
+          },
+          "size": {
+           "w": "fill"
+          }
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 18,
+         "pad": [
+          28,
+          28,
+          28,
+          28
+         ]
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border",
+         "width": 1
+        },
+        "radius": 18,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 4
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Үнэ, нөхцөл",
+            "font": {
+             "size": 19,
+             "weight": 700
+            },
+            "color": "text"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 14,
+           "wrap": true,
+           "rowGap": 14
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Сарын түрээс (₮) *",
+             "value": "2 800 000"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Барьцаа (₮)",
+             "value": "2 800 000"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Хамгийн бага хугацаа (сар)",
+             "value": "6"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Орох боломжтой огноо",
+             "value": "2026-11-15"
+            }
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 24
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "component",
+            "component": "checkbox/false",
+            "texts": {
+             "label": "Ашиглалтын төлбөр багтсан"
+            }
+           },
+           {
+            "type": "component",
+            "component": "checkbox/false",
+            "texts": {
+             "label": "Үнэ тохирно"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 18,
+         "pad": [
+          28,
+          28,
+          28,
+          28
+         ]
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border",
+         "width": 1
+        },
+        "radius": 18,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 4
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Үзүүлэлт",
+            "font": {
+             "size": 19,
+             "weight": 700
+            },
+            "color": "text"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 14,
+           "wrap": true,
+           "rowGap": 14
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Талбай (м²) *",
+             "value": "64"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Өрөө",
+             "value": "2"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Угаалгын өрөө",
+             "value": "1"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Давхар",
+             "value": "12"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Нийт давхар",
+             "value": "22"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Ашиглалтад орсон он",
+             "value": "2019"
+            }
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 10,
+           "pad": [
+            14,
+            14,
+            14,
+            14
+           ],
+           "align": "center"
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "bg": "primary-50",
+          "radius": 12,
+          "children": [
+           {
+            "icon": "trending",
+            "size": 18,
+            "color": "primary"
+           },
+           {
+            "type": "text",
+            "text": "Нэгж талбайн үнэ: 43 750 ₮/м²/сар — дүүргийн дунджаас 3.4% өндөр",
+            "font": {
+             "size": 14,
+             "weight": 600
+            },
+            "color": "primary"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 18,
+         "pad": [
+          28,
+          28,
+          28,
+          28
+         ]
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border",
+         "width": 1
+        },
+        "radius": 18,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 4
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Байршил",
+            "font": {
+             "size": 19,
+             "weight": 700
+            },
+            "color": "text"
+           },
+           {
+            "type": "text",
+            "text": "Газрын зураг дээр дарж цэгээ тавина",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "muted"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 14,
+           "wrap": true,
+           "rowGap": 14
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "component",
+            "component": "select",
+            "texts": {
+             "label": "Дүүрэг *",
+             "value": "Сүхбаатар"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Хороо",
+             "value": "1-р хороо"
+            }
+           },
+           {
+            "type": "component",
+            "component": "input",
+            "texts": {
+             "label": "Хаяг",
+             "value": "Их тойруу 12"
+            }
+           }
+          ]
+         },
+         {
+          "type": "map",
+          "size": {
+           "w": 640,
+           "h": 240
+          },
+          "radius": 14,
+          "note": "Leaflet/OSM газрын зураг. Доорх pin-үүд жишээ өгөгдөл.",
+          "homePin": true,
+          "zoomControls": true
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 18,
+         "pad": [
+          28,
+          28,
+          28,
+          28
+         ]
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border",
+         "width": 1
+        },
+        "radius": 18,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 4
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Тохижилт",
+            "font": {
+             "size": 19,
+             "weight": 700
+            },
+            "color": "text"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 8,
+           "wrap": true,
+           "rowGap": 8
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Авто зогсоол",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Цахилгаан шат",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Тавилгатай",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Интернэт (Wi-Fi)",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Тагт",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Тэжээвэр амьтан зөвшөөрнө",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Угаалгын машин",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Хөргөгч",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Агааржуулагч",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Төвийн халаалт",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "primary-50",
+            "border": {
+             "color": "primary",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Харуул хамгаалалт",
+              "font": {
+               "size": 13,
+               "weight": 600
+              },
+              "color": "primary"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Хяналтын камер",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "name": "chip",
+            "layout": {
+             "dir": "row",
+             "gap": 6,
+             "pad": [
+              6,
+              12,
+              6,
+              12
+             ],
+             "align": "center"
+            },
+            "size": {
+             "w": "hug",
+             "h": "hug"
+            },
+            "bg": "surface",
+            "border": {
+             "color": "border-strong",
+             "width": 1
+            },
+            "radius": 999,
+            "children": [
+             {
+              "type": "text",
+              "text": "Хүүхдийн тоглоомын талбай",
+              "font": {
+               "size": 13,
+               "weight": 400
+              },
+              "color": "text-2"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 18,
+         "pad": [
+          28,
+          28,
+          28,
+          28
+         ]
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border",
+         "width": 1
+        },
+        "radius": 18,
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "col",
+           "gap": 4
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "text",
+            "text": "Зураг",
+            "font": {
+             "size": 19,
+             "weight": 700
+            },
+            "color": "text"
+           },
+           {
+            "type": "text",
+            "text": "Эхний зураг нүүр зураг болно · JPEG, PNG, WebP · 5 MB хүртэл · 20 хүртэл",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "muted"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 12,
+           "wrap": true,
+           "rowGap": 12
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "image",
+            "photo": "int1",
+            "size": {
+             "w": 150,
+             "h": 112
+            },
+            "url": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?fm=jpg&q=70&w=1200&fit=crop",
+            "radius": 12,
+            "children": [
+             {
+              "type": "component",
+              "component": "badge/blue",
+              "texts": {
+               "label": "Нүүр"
+              }
+             },
+             {
+              "type": "frame",
+              "layout": {
+               "dir": "row",
+               "pad": [
+                5,
+                5,
+                5,
+                5
+               ]
+              },
+              "size": {
+               "w": "hug",
+               "h": "hug"
+              },
+              "bg": "surface",
+              "radius": 999,
+              "abs": {
+               "x": 118,
+               "y": 8
+              },
+              "children": [
+               {
+                "icon": "trash",
+                "size": 14,
+                "color": "danger"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "image",
+            "photo": "kitchen",
+            "size": {
+             "w": 150,
+             "h": 112
+            },
+            "url": "https://images.unsplash.com/photo-1484154218962-a197022b5858?fm=jpg&q=70&w=1200&fit=crop",
+            "radius": 12,
+            "children": [
+             {
+              "type": "frame",
+              "layout": {
+               "dir": "row",
+               "pad": [
+                5,
+                5,
+                5,
+                5
+               ]
+              },
+              "size": {
+               "w": "hug",
+               "h": "hug"
+              },
+              "bg": "surface",
+              "radius": 999,
+              "abs": {
+               "x": 118,
+               "y": 8
+              },
+              "children": [
+               {
+                "icon": "trash",
+                "size": 14,
+                "color": "danger"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "image",
+            "photo": "bedroom",
+            "size": {
+             "w": 150,
+             "h": 112
+            },
+            "url": "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?fm=jpg&q=70&w=1200&fit=crop",
+            "radius": 12,
+            "children": [
+             {
+              "type": "frame",
+              "layout": {
+               "dir": "row",
+               "pad": [
+                5,
+                5,
+                5,
+                5
+               ]
+              },
+              "size": {
+               "w": "hug",
+               "h": "hug"
+              },
+              "bg": "surface",
+              "radius": 999,
+              "abs": {
+               "x": 118,
+               "y": 8
+              },
+              "children": [
+               {
+                "icon": "trash",
+                "size": 14,
+                "color": "danger"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "image",
+            "photo": "ext2",
+            "size": {
+             "w": 150,
+             "h": 112
+            },
+            "url": "https://images.unsplash.com/photo-1624204386084-dd8c05e32226?fm=jpg&q=70&w=1200&fit=crop",
+            "radius": 12,
+            "children": [
+             {
+              "type": "frame",
+              "layout": {
+               "dir": "row",
+               "pad": [
+                5,
+                5,
+                5,
+                5
+               ]
+              },
+              "size": {
+               "w": "hug",
+               "h": "hug"
+              },
+              "bg": "surface",
+              "radius": 999,
+              "abs": {
+               "x": 118,
+               "y": 8
+              },
+              "children": [
+               {
+                "icon": "trash",
+                "size": 14,
+                "color": "danger"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "frame",
+            "layout": {
+             "dir": "col",
+             "gap": 6,
+             "justify": "center",
+             "align": "center"
+            },
+            "size": {
+             "w": 150,
+             "h": 112
+            },
+            "bg": "surface-2",
+            "border": {
+             "color": "border-strong",
+             "width": 1,
+             "dashed": true
+            },
+            "radius": 12,
+            "children": [
+             {
+              "icon": "upload",
+              "size": 22,
+              "color": "muted"
+             },
+             {
+              "type": "text",
+              "text": "Зураг нэмэх",
+              "font": {
+               "size": 12,
+               "weight": 500
+              },
+              "color": "muted"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 16
+      },
+      "size": {
+       "w": 340,
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Урьдчилан харах",
+        "font": {
+         "size": 15,
+         "weight": 600
+        },
+        "color": "muted"
+       },
+       {
+        "type": "component",
+        "component": "listing-card",
+        "texts": {
+         "label": "Түрээс",
+         "price": "2 800 000 ₮",
+         "per": "/сар",
+         "ppsqm": "43 750 ₮/м²",
+         "title": "Sky Garden — 2 өрөө байр",
+         "location-text": "Сүхбаатар дүүрэг, 1-р хороо",
+         "rooms": "2 өрөө",
+         "area": "64 м²",
+         "floor": "12/22 давхар",
+         "label_9": "Харьцуулах",
+         "time": "2 цагийн өмнө"
+        },
+        "icons": [
+         "heart-fill"
+        ],
+        "photo": "int1",
+        "size": {
+         "w": 340
+        }
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 10,
+         "pad": [
+          24,
+          24,
+          24,
+          24
+         ]
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "border": {
+         "color": "border",
+         "width": 1
+        },
+        "radius": 16,
+        "children": [
+         {
+          "type": "text",
+          "text": "Нийтлэхэд бэлэн үү?",
+          "font": {
+           "size": 15,
+           "weight": 700
+          },
+          "color": "text"
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 6,
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "icon": "check",
+            "size": 16,
+            "color": "success"
+           },
+           {
+            "type": "text",
+            "text": "Төрөл, гарчиг",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "text-2"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 6,
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "icon": "check",
+            "size": 16,
+            "color": "success"
+           },
+           {
+            "type": "text",
+            "text": "Сарын түрээс",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "text-2"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 6,
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "icon": "check",
+            "size": 16,
+            "color": "success"
+           },
+           {
+            "type": "text",
+            "text": "Талбай",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "text-2"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 6,
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "icon": "check",
+            "size": 16,
+            "color": "success"
+           },
+           {
+            "type": "text",
+            "text": "Дүүрэг, байршил",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "text-2"
+           }
+          ]
+         },
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 6,
+           "align": "center"
+          },
+          "size": {
+           "w": "hug",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "icon": "check",
+            "size": 16,
+            "color": "success"
+           },
+           {
+            "type": "text",
+            "text": "Дор хаяж 1 зураг",
+            "font": {
+             "size": 13,
+             "weight": 400
+            },
+            "color": "text-2"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "component",
+        "component": "button/Primary",
+        "texts": {
+         "label": "Нийтлэх"
+        },
+        "icons": [
+         "send"
+        ],
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "component",
+        "component": "button/Secondary",
+        "texts": {
+         "label": "Ноорог хадгалах"
+        },
+        "size": {
+         "w": "fill"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1648 @@
+{
+ "button/Primary": {
+  "type": "component-definition",
+  "name": "Variant=Primary",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "pad": [
+    12,
+    18,
+    12,
+    18
+   ],
+   "justify": "center",
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "primary",
+  "radius": 10,
+  "children": [
+   {
+    "icon": "plus",
+    "size": 18,
+    "color": "surface"
+   },
+   {
+    "type": "text",
+    "text": "Товч",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 600
+    },
+    "color": "surface"
+   }
+  ]
+ },
+ "button/Secondary": {
+  "type": "component-definition",
+  "name": "Variant=Secondary",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "pad": [
+    12,
+    18,
+    12,
+    18
+   ],
+   "justify": "center",
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "surface",
+  "border": {
+   "color": "border-strong",
+   "width": 1
+  },
+  "radius": 10,
+  "children": [
+   {
+    "icon": "plus",
+    "size": 18,
+    "color": "text"
+   },
+   {
+    "type": "text",
+    "text": "Товч",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 600
+    },
+    "color": "text"
+   }
+  ]
+ },
+ "button/Soft": {
+  "type": "component-definition",
+  "name": "Variant=Soft",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "pad": [
+    12,
+    18,
+    12,
+    18
+   ],
+   "justify": "center",
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "primary-50",
+  "radius": 10,
+  "children": [
+   {
+    "icon": "plus",
+    "size": 18,
+    "color": "primary"
+   },
+   {
+    "type": "text",
+    "text": "Товч",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 600
+    },
+    "color": "primary"
+   }
+  ]
+ },
+ "button/Ghost": {
+  "type": "component-definition",
+  "name": "Variant=Ghost",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "pad": [
+    12,
+    18,
+    12,
+    18
+   ],
+   "justify": "center",
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "radius": 10,
+  "children": [
+   {
+    "icon": "plus",
+    "size": 18,
+    "color": "text-2"
+   },
+   {
+    "type": "text",
+    "text": "Товч",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 600
+    },
+    "color": "text-2"
+   }
+  ]
+ },
+ "button/Dark": {
+  "type": "component-definition",
+  "name": "Variant=Dark",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "pad": [
+    12,
+    18,
+    12,
+    18
+   ],
+   "justify": "center",
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "navy",
+  "radius": 10,
+  "children": [
+   {
+    "icon": "plus",
+    "size": 18,
+    "color": "surface"
+   },
+   {
+    "type": "text",
+    "text": "Товч",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 600
+    },
+    "color": "surface"
+   }
+  ]
+ },
+ "button/White": {
+  "type": "component-definition",
+  "name": "Variant=White",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "pad": [
+    12,
+    18,
+    12,
+    18
+   ],
+   "justify": "center",
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "surface",
+  "radius": 10,
+  "children": [
+   {
+    "icon": "plus",
+    "size": 18,
+    "color": "navy"
+   },
+   {
+    "type": "text",
+    "text": "Товч",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 600
+    },
+    "color": "navy"
+   }
+  ]
+ },
+ "button/Danger": {
+  "type": "component-definition",
+  "name": "Variant=Danger",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "pad": [
+    12,
+    18,
+    12,
+    18
+   ],
+   "justify": "center",
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "danger-50",
+  "radius": 10,
+  "children": [
+   {
+    "icon": "plus",
+    "size": 18,
+    "color": "danger"
+   },
+   {
+    "type": "text",
+    "text": "Товч",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 600
+    },
+    "color": "danger"
+   }
+  ]
+ },
+ "badge/blue": {
+  "type": "component-definition",
+  "name": "Tone=blue",
+  "layout": {
+   "dir": "row",
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "primary-50",
+  "radius": 999,
+  "children": [
+   {
+    "type": "text",
+    "text": "Badge",
+    "name": "label",
+    "font": {
+     "size": 12,
+     "weight": 600
+    },
+    "color": "primary"
+   }
+  ]
+ },
+ "badge/green": {
+  "type": "component-definition",
+  "name": "Tone=green",
+  "layout": {
+   "dir": "row",
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "success-50",
+  "radius": 999,
+  "children": [
+   {
+    "type": "text",
+    "text": "Badge",
+    "name": "label",
+    "font": {
+     "size": 12,
+     "weight": 600
+    },
+    "color": "success"
+   }
+  ]
+ },
+ "badge/gray": {
+  "type": "component-definition",
+  "name": "Tone=gray",
+  "layout": {
+   "dir": "row",
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "surface-2",
+  "radius": 999,
+  "children": [
+   {
+    "type": "text",
+    "text": "Badge",
+    "name": "label",
+    "font": {
+     "size": 12,
+     "weight": 600
+    },
+    "color": "text-2"
+   }
+  ]
+ },
+ "badge/amber": {
+  "type": "component-definition",
+  "name": "Tone=amber",
+  "layout": {
+   "dir": "row",
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "warning-50",
+  "radius": 999,
+  "children": [
+   {
+    "type": "text",
+    "text": "Badge",
+    "name": "label",
+    "font": {
+     "size": 12,
+     "weight": 600
+    },
+    "color": "warning"
+   }
+  ]
+ },
+ "badge/red": {
+  "type": "component-definition",
+  "name": "Tone=red",
+  "layout": {
+   "dir": "row",
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "danger-50",
+  "radius": 999,
+  "children": [
+   {
+    "type": "text",
+    "text": "Badge",
+    "name": "label",
+    "font": {
+     "size": 12,
+     "weight": 600
+    },
+    "color": "danger"
+   }
+  ]
+ },
+ "badge/violet": {
+  "type": "component-definition",
+  "name": "Tone=violet",
+  "layout": {
+   "dir": "row",
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "bg": "violet-50",
+  "radius": 999,
+  "children": [
+   {
+    "type": "text",
+    "text": "Badge",
+    "name": "label",
+    "font": {
+     "size": 12,
+     "weight": 600
+    },
+    "color": "violet"
+   }
+  ]
+ },
+ "input": {
+  "type": "component-definition",
+  "name": "input",
+  "layout": {
+   "dir": "col",
+   "gap": 6
+  },
+  "size": {
+   "w": 280,
+   "h": "hug"
+  },
+  "children": [
+   {
+    "type": "text",
+    "text": "Нэр",
+    "name": "label",
+    "font": {
+     "size": 13,
+     "weight": 500
+    },
+    "color": "text-2"
+   },
+   {
+    "type": "frame",
+    "name": "field",
+    "layout": {
+     "dir": "row",
+     "gap": 8,
+     "pad": [
+      12,
+      14,
+      12,
+      14
+     ],
+     "align": "center"
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "bg": "surface",
+    "border": {
+     "color": "border-strong",
+     "width": 1
+    },
+    "radius": 10,
+    "children": [
+     {
+      "type": "text",
+      "text": "Утга",
+      "name": "value",
+      "font": {
+       "size": 14,
+       "weight": 400
+      },
+      "color": "text",
+      "size": {
+       "w": "fill"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "select": {
+  "type": "component-definition",
+  "name": "select",
+  "layout": {
+   "dir": "col",
+   "gap": 6
+  },
+  "size": {
+   "w": 280,
+   "h": "hug"
+  },
+  "children": [
+   {
+    "type": "text",
+    "text": "Нэр",
+    "name": "label",
+    "font": {
+     "size": 13,
+     "weight": 500
+    },
+    "color": "text-2"
+   },
+   {
+    "type": "frame",
+    "name": "field",
+    "layout": {
+     "dir": "row",
+     "gap": 8,
+     "pad": [
+      12,
+      14,
+      12,
+      14
+     ],
+     "align": "center"
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "bg": "surface",
+    "border": {
+     "color": "border-strong",
+     "width": 1
+    },
+    "radius": 10,
+    "children": [
+     {
+      "type": "text",
+      "text": "Утга",
+      "name": "value",
+      "font": {
+       "size": 14,
+       "weight": 400
+      },
+      "color": "text",
+      "size": {
+       "w": "fill"
+      }
+     },
+     {
+      "icon": "chevron-down",
+      "size": 18,
+      "color": "muted"
+     }
+    ]
+   }
+  ]
+ },
+ "textarea": {
+  "type": "component-definition",
+  "name": "textarea",
+  "layout": {
+   "dir": "col",
+   "gap": 6
+  },
+  "size": {
+   "w": 280,
+   "h": "hug"
+  },
+  "children": [
+   {
+    "type": "text",
+    "text": "Нэр",
+    "name": "label",
+    "font": {
+     "size": 13,
+     "weight": 500
+    },
+    "color": "text-2"
+   },
+   {
+    "type": "frame",
+    "name": "field",
+    "layout": {
+     "dir": "row",
+     "gap": 8,
+     "pad": [
+      12,
+      14,
+      12,
+      14
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": 96
+    },
+    "bg": "surface",
+    "border": {
+     "color": "border-strong",
+     "width": 1
+    },
+    "radius": 10,
+    "children": [
+     {
+      "type": "text",
+      "text": "Утга",
+      "name": "value",
+      "font": {
+       "size": 14,
+       "weight": 400
+      },
+      "color": "text",
+      "size": {
+       "w": "fill"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "checkbox/false": {
+  "type": "component-definition",
+  "name": "Checked=false",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "children": [
+   {
+    "type": "frame",
+    "name": "box",
+    "layout": {
+     "dir": "row",
+     "justify": "center",
+     "align": "center"
+    },
+    "size": {
+     "w": 18,
+     "h": 18
+    },
+    "bg": "surface",
+    "border": {
+     "color": "border-strong",
+     "width": 1.5
+    },
+    "radius": 4
+   },
+   {
+    "type": "text",
+    "text": "Сонголт",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 400
+    },
+    "color": "text-2"
+   }
+  ]
+ },
+ "checkbox/true": {
+  "type": "component-definition",
+  "name": "Checked=true",
+  "layout": {
+   "dir": "row",
+   "gap": 8,
+   "align": "center"
+  },
+  "size": {
+   "w": "hug",
+   "h": "hug"
+  },
+  "children": [
+   {
+    "type": "frame",
+    "name": "box",
+    "layout": {
+     "dir": "row",
+     "justify": "center",
+     "align": "center"
+    },
+    "size": {
+     "w": 18,
+     "h": 18
+    },
+    "bg": "primary",
+    "radius": 4,
+    "children": [
+     {
+      "icon": "check",
+      "size": 14,
+      "color": "surface"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Сонголт",
+    "name": "label",
+    "font": {
+     "size": 14,
+     "weight": 400
+    },
+    "color": "text-2"
+   }
+  ]
+ },
+ "header": {
+  "type": "component-definition",
+  "name": "header",
+  "layout": {
+   "dir": "row",
+   "gap": 28,
+   "pad": [
+    14,
+    48,
+    14,
+    48
+   ],
+   "align": "center"
+  },
+  "size": {
+   "w": 1440,
+   "h": "hug"
+  },
+  "bg": "surface",
+  "border": {
+   "color": "border",
+   "width": 1,
+   "sides": [
+    "bottom"
+   ]
+  },
+  "children": [
+   {
+    "type": "frame",
+    "name": "logo",
+    "layout": {
+     "dir": "row",
+     "gap": 10,
+     "align": "center"
+    },
+    "size": {
+     "w": "hug",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "pad": [
+        8,
+        8,
+        8,
+        8
+       ]
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "bg": "primary",
+      "radius": 10,
+      "children": [
+       {
+        "icon": "home",
+        "size": 20,
+        "color": "surface"
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Үл хөдлөх",
+        "font": {
+         "size": 17,
+         "weight": 700
+        },
+        "color": "text",
+        "letterSpacing": "-1%"
+       },
+       {
+        "type": "text",
+        "text": "Зар харьцуулалт",
+        "font": {
+         "size": 11,
+         "weight": 400
+        },
+        "color": "muted"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "name": "nav",
+    "layout": {
+     "dir": "row",
+     "gap": 2,
+     "align": "center"
+    },
+    "size": {
+     "w": "hug",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "name": "nav/Түрээс",
+      "layout": {
+       "dir": "row",
+       "gap": 6,
+       "pad": [
+        8,
+        14,
+        8,
+        14
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "radius": 999,
+      "children": [
+       {
+        "type": "text",
+        "text": "Түрээс",
+        "name": "nav-label",
+        "font": {
+         "size": 14,
+         "weight": 500
+        },
+        "color": "text-2"
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "nav/Худалдах",
+      "layout": {
+       "dir": "row",
+       "gap": 6,
+       "pad": [
+        8,
+        14,
+        8,
+        14
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "radius": 999,
+      "children": [
+       {
+        "type": "text",
+        "text": "Худалдах",
+        "name": "nav-label",
+        "font": {
+         "size": 14,
+         "weight": 500
+        },
+        "color": "text-2"
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "nav/Газрын зураг",
+      "layout": {
+       "dir": "row",
+       "gap": 6,
+       "pad": [
+        8,
+        14,
+        8,
+        14
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "radius": 999,
+      "children": [
+       {
+        "type": "text",
+        "text": "Газрын зураг",
+        "name": "nav-label",
+        "font": {
+         "size": 14,
+         "weight": 500
+        },
+        "color": "text-2"
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "nav/Харьцуулах",
+      "layout": {
+       "dir": "row",
+       "gap": 6,
+       "pad": [
+        8,
+        14,
+        8,
+        14
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "radius": 999,
+      "children": [
+       {
+        "type": "text",
+        "text": "Харьцуулах",
+        "name": "nav-label",
+        "font": {
+         "size": 14,
+         "weight": 500
+        },
+        "color": "text-2"
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "pad": [
+          1,
+          7,
+          1,
+          7
+         ],
+         "justify": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "primary",
+        "radius": 999,
+        "children": [
+         {
+          "type": "text",
+          "text": "3",
+          "font": {
+           "size": 11,
+           "weight": 700
+          },
+          "color": "surface"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "nav/Хадгалсан",
+      "layout": {
+       "dir": "row",
+       "gap": 6,
+       "pad": [
+        8,
+        14,
+        8,
+        14
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "radius": 999,
+      "children": [
+       {
+        "type": "text",
+        "text": "Хадгалсан",
+        "name": "nav-label",
+        "font": {
+         "size": 14,
+         "weight": 500
+        },
+        "color": "text-2"
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "nav/Мессеж",
+      "layout": {
+       "dir": "row",
+       "gap": 6,
+       "pad": [
+        8,
+        14,
+        8,
+        14
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "radius": 999,
+      "children": [
+       {
+        "type": "text",
+        "text": "Мессеж",
+        "name": "nav-label",
+        "font": {
+         "size": 14,
+         "weight": 500
+        },
+        "color": "text-2"
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "pad": [
+          1,
+          7,
+          1,
+          7
+         ],
+         "justify": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "accent",
+        "radius": 999,
+        "children": [
+         {
+          "type": "text",
+          "text": "4",
+          "font": {
+           "size": 11,
+           "weight": 700
+          },
+          "color": "surface"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "spacer",
+    "note": "flex: 1"
+   },
+   {
+    "type": "frame",
+    "name": "bell",
+    "layout": {
+     "dir": "row",
+     "pad": [
+      9,
+      9,
+      9,
+      9
+     ]
+    },
+    "size": {
+     "w": "hug",
+     "h": "hug"
+    },
+    "border": {
+     "color": "border",
+     "width": 1
+    },
+    "radius": 999,
+    "children": [
+     {
+      "icon": "bell",
+      "size": 20,
+      "color": "text-2"
+     },
+     {
+      "type": "circle",
+      "size": {
+       "w": 9,
+       "h": 9
+      },
+      "bg": "accent",
+      "border": {
+       "color": "surface",
+       "width": 2
+      },
+      "abs": {
+       "x": 24,
+       "y": 6
+      }
+     }
+    ]
+   },
+   {
+    "type": "component",
+    "component": "button/Dark",
+    "texts": {
+     "label": "Зар нийтлэх"
+    },
+    "icons": [
+     "plus"
+    ]
+   },
+   {
+    "type": "frame",
+    "name": "user-menu",
+    "layout": {
+     "dir": "row",
+     "gap": 8,
+     "pad": [
+      4,
+      10,
+      4,
+      4
+     ],
+     "align": "center"
+    },
+    "size": {
+     "w": "hug",
+     "h": "hug"
+    },
+    "border": {
+     "color": "border",
+     "width": 1
+    },
+    "radius": 999,
+    "children": [
+     {
+      "type": "frame",
+      "name": "avatar",
+      "layout": {
+       "dir": "row",
+       "justify": "center",
+       "align": "center"
+      },
+      "size": {
+       "w": 32,
+       "h": 32
+      },
+      "bg": "primary-100",
+      "radius": 16,
+      "children": [
+       {
+        "type": "text",
+        "text": "Б",
+        "font": {
+         "size": 13,
+         "weight": 600
+        },
+        "color": "primary"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Батхүлэг",
+      "font": {
+       "size": 14,
+       "weight": 500
+      },
+      "color": "text"
+     },
+     {
+      "icon": "chevron-down",
+      "size": 16,
+      "color": "muted"
+     }
+    ]
+   }
+  ]
+ },
+ "listing-card": {
+  "type": "component-definition",
+  "name": "listing-card",
+  "layout": {
+   "dir": "col",
+   "gap": 12
+  },
+  "size": {
+   "w": 320,
+   "h": "hug"
+  },
+  "children": [
+   {
+    "type": "frame",
+    "name": "cover",
+    "size": {
+     "w": 320,
+     "h": 230
+    },
+    "bg": {
+     "photo": "int1"
+    },
+    "radius": 14,
+    "overflow": "hidden",
+    "children": [
+     {
+      "type": "component",
+      "component": "badge/green",
+      "texts": {
+       "label": "Түрээс"
+      }
+     },
+     {
+      "type": "frame",
+      "name": "favorite",
+      "layout": {
+       "dir": "row",
+       "pad": [
+        7,
+        7,
+        7,
+        7
+       ]
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "bg": "surface",
+      "radius": 999,
+      "shadow": "0 1px 4px rgba(15,23,42,0.18)",
+      "abs": {
+       "x": 276,
+       "y": 12
+      },
+      "children": [
+       {
+        "icon": "heart",
+        "size": 18,
+        "color": "text"
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "carousel-dots",
+      "layout": {
+       "dir": "row",
+       "gap": 5,
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "abs": {
+       "x": 135,
+       "y": 212
+      },
+      "children": [
+       {
+        "type": "circle",
+        "size": {
+         "w": 7,
+         "h": 7
+        },
+        "bg": "surface"
+       },
+       {
+        "type": "circle",
+        "size": {
+         "w": 6,
+         "h": 6
+        },
+        "bg": {
+         "token": "surface",
+         "opacity": 0.6
+        }
+       },
+       {
+        "type": "circle",
+        "size": {
+         "w": 6,
+         "h": 6
+        },
+        "bg": {
+         "token": "surface",
+         "opacity": 0.6
+        }
+       },
+       {
+        "type": "circle",
+        "size": {
+         "w": 6,
+         "h": 6
+        },
+        "bg": {
+         "token": "surface",
+         "opacity": 0.6
+        }
+       },
+       {
+        "type": "circle",
+        "size": {
+         "w": 6,
+         "h": 6
+        },
+        "bg": {
+         "token": "surface",
+         "opacity": 0.6
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "name": "body",
+    "layout": {
+     "dir": "col",
+     "gap": 4,
+     "pad": [
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "hug"
+    },
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "row",
+       "gap": 6,
+       "align": "center"
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "2 800 000 ₮",
+        "name": "price",
+        "font": {
+         "size": 19,
+         "weight": 700
+        },
+        "color": "text",
+        "letterSpacing": "-1%"
+       },
+       {
+        "type": "text",
+        "text": "/сар",
+        "name": "per",
+        "font": {
+         "size": 13,
+         "weight": 400
+        },
+        "color": "muted"
+       },
+       {
+        "type": "spacer",
+        "note": "flex: 1"
+       },
+       {
+        "type": "frame",
+        "name": "ppsqm-pill",
+        "layout": {
+         "dir": "row",
+         "pad": [
+          3,
+          8,
+          3,
+          8
+         ]
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "primary-50",
+        "radius": 6,
+        "children": [
+         {
+          "type": "text",
+          "text": "43 750 ₮/м²",
+          "name": "ppsqm",
+          "font": {
+           "size": 12,
+           "weight": 600
+          },
+          "color": "primary"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Гарчиг",
+      "name": "title",
+      "font": {
+       "size": 15,
+       "weight": 600
+      },
+      "color": "text",
+      "size": {
+       "w": "fill"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Сүхбаатар дүүрэг, 1-р хороо",
+      "name": "location-text",
+      "font": {
+       "size": 13,
+       "weight": 400
+      },
+      "color": "muted"
+     },
+     {
+      "type": "frame",
+      "name": "specs",
+      "layout": {
+       "dir": "row",
+       "gap": 14,
+       "pad": [
+        6,
+        0,
+        2,
+        0
+       ]
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "icon": "bed",
+          "size": 16,
+          "color": "muted"
+         },
+         {
+          "type": "text",
+          "text": "2 өрөө",
+          "name": "rooms",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "text-2"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "icon": "area",
+          "size": 16,
+          "color": "muted"
+         },
+         {
+          "type": "text",
+          "text": "64 м²",
+          "name": "area",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "text-2"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "align": "center"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "icon": "layers",
+          "size": 16,
+          "color": "muted"
+         },
+         {
+          "type": "text",
+          "text": "12/22",
+          "name": "floor",
+          "font": {
+           "size": 13,
+           "weight": 400
+          },
+          "color": "text-2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "name": "footer",
+      "layout": {
+       "dir": "row",
+       "pad": [
+        8,
+        0,
+        0,
+        0
+       ],
+       "align": "center"
+      },
+      "size": {
+       "w": "fill",
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "component",
+        "component": "checkbox/false",
+        "texts": {
+         "label": "Харьцуулах"
+        }
+       },
+       {
+        "type": "spacer",
+        "note": "flex: 1"
+       },
+       {
+        "type": "text",
+        "text": "2 цагийн өмнө",
+        "name": "time",
+        "font": {
+         "size": 12,
+         "weight": 400
+        },
+        "color": "subtle"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

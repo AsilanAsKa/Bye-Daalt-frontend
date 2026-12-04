@@ -1,0 +1,412 @@
+{
+ "screen": "08 Бүртгэл үүсгэх",
+ "id": "08-register",
+ "png": "docs/design/png/08 Бүртгэл үүсгэх.png",
+ "frame": {
+  "w": 1440,
+  "h": 900
+ },
+ "root": {
+  "type": "frame",
+  "name": "08 Бүртгэл үүсгэх",
+  "layout": {
+   "dir": "row"
+  },
+  "size": {
+   "w": 1440,
+   "h": 900
+  },
+  "bg": "bg",
+  "overflow": "hidden",
+  "children": [
+   {
+    "type": "frame",
+    "name": "photo-side",
+    "size": {
+     "w": 680,
+     "h": "fill"
+    },
+    "bg": {
+     "photo": "ext2"
+    },
+    "overflow": "hidden",
+    "children": [
+     {
+      "type": "rect",
+      "size": {
+       "w": 680,
+       "h": 900
+      },
+      "bg": {
+       "gradient": [
+        {
+         "color": "navy",
+         "alpha": 0.1
+        },
+        {
+         "color": "navy",
+         "alpha": 0.85
+        }
+       ],
+       "dir": "top→bottom"
+      },
+      "abs": {
+       "x": 0,
+       "y": 0
+      }
+     },
+     {
+      "type": "frame",
+      "name": "logo",
+      "layout": {
+       "dir": "row",
+       "gap": 10,
+       "align": "center"
+      },
+      "size": {
+       "w": "hug",
+       "h": "hug"
+      },
+      "abs": {
+       "x": 48,
+       "y": 40
+      },
+      "children": [
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "pad": [
+          8,
+          8,
+          8,
+          8
+         ]
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "bg": "surface",
+        "radius": 10,
+        "children": [
+         {
+          "icon": "home",
+          "size": 20,
+          "color": "primary"
+         }
+        ]
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col"
+        },
+        "size": {
+         "w": "hug",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Үл хөдлөх",
+          "font": {
+           "size": 17,
+           "weight": 700
+          },
+          "color": "surface",
+          "letterSpacing": "-1%"
+         },
+         {
+          "type": "text",
+          "text": "Зар харьцуулалт",
+          "font": {
+           "size": 11,
+           "weight": 400
+          },
+          "color": "subtle"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 12
+      },
+      "size": {
+       "w": 560,
+       "h": "hug"
+      },
+      "abs": {
+       "x": 48,
+       "y": 660
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Хайх, харьцуулах, түрээслэх — нэг дороос.",
+        "font": {
+         "size": 30,
+         "weight": 700
+        },
+        "color": "surface",
+        "letterSpacing": "-2%"
+       },
+       {
+        "type": "text",
+        "text": "Нэг бүртгэлээр зар хайж, өөрийн байрыг ч нийтэлнэ.",
+        "font": {
+         "size": 16,
+         "weight": 400
+        },
+        "color": "border",
+        "lineHeight": "150%",
+        "size": {
+         "w": "fill"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "frame",
+    "name": "form-side",
+    "layout": {
+     "dir": "col",
+     "justify": "center",
+     "align": "center"
+    },
+    "size": {
+     "w": "fill",
+     "h": "fill"
+    },
+    "bg": "surface",
+    "children": [
+     {
+      "type": "frame",
+      "layout": {
+       "dir": "col",
+       "gap": 18
+      },
+      "size": {
+       "w": 420,
+       "h": "hug"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Бүртгэл үүсгэх",
+        "font": {
+         "size": 32,
+         "weight": 700
+        },
+        "color": "text",
+        "letterSpacing": "-2%"
+       },
+       {
+        "type": "text",
+        "text": "Хэдхэн секундэд — төлбөргүй",
+        "font": {
+         "size": 15,
+         "weight": 400
+        },
+        "color": "muted"
+       },
+       {
+        "type": "component",
+        "component": "input",
+        "texts": {
+         "label": "Овог нэр",
+         "value": "Б. Батхүлэг"
+        },
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "frame",
+        "name": "field+error",
+        "layout": {
+         "dir": "col",
+         "gap": 4
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "component",
+          "component": "input",
+          "texts": {
+           "label": "Имэйл",
+           "value": "batkhuleg@example"
+          },
+          "size": {
+           "w": "fill"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Имэйл хаяг буруу байна",
+          "font": {
+           "size": 12,
+           "weight": 400
+          },
+          "color": "danger"
+         }
+        ]
+       },
+       {
+        "type": "component",
+        "component": "input",
+        "texts": {
+         "label": "Утас (заавал биш, 8–15 цифр)",
+         "value": "99112233"
+        },
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "component",
+        "component": "input",
+        "texts": {
+         "label": "Нууц үг (8–72 тэмдэгт)",
+         "value": "••••••••••"
+        },
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "col",
+         "gap": 6
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "frame",
+          "layout": {
+           "dir": "row",
+           "gap": 6
+          },
+          "size": {
+           "w": "fill",
+           "h": "hug"
+          },
+          "children": [
+           {
+            "type": "rect",
+            "size": {
+             "w": "fill",
+             "h": 5
+            },
+            "bg": "success",
+            "radius": 3
+           },
+           {
+            "type": "rect",
+            "size": {
+             "w": "fill",
+             "h": 5
+            },
+            "bg": "success",
+            "radius": 3
+           },
+           {
+            "type": "rect",
+            "size": {
+             "w": "fill",
+             "h": 5
+            },
+            "bg": "success",
+            "radius": 3
+           },
+           {
+            "type": "rect",
+            "size": {
+             "w": "fill",
+             "h": 5
+            },
+            "bg": "border",
+            "radius": 3
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "Нууц үгийн хүч: Хүчтэй",
+          "font": {
+           "size": 12,
+           "weight": 500
+          },
+          "color": "success"
+         }
+        ]
+       },
+       {
+        "type": "component",
+        "component": "checkbox/true",
+        "texts": {
+         "label": "Үйлчилгээний нөхцөлийг зөвшөөрч байна"
+        }
+       },
+       {
+        "type": "component",
+        "component": "button/Primary",
+        "texts": {
+         "label": "Бүртгүүлэх"
+        },
+        "size": {
+         "w": "fill"
+        }
+       },
+       {
+        "type": "frame",
+        "layout": {
+         "dir": "row",
+         "gap": 6,
+         "justify": "center"
+        },
+        "size": {
+         "w": "fill",
+         "h": "hug"
+        },
+        "children": [
+         {
+          "type": "text",
+          "text": "Бүртгэлтэй юу?",
+          "font": {
+           "size": 14,
+           "weight": 400
+          },
+          "color": "muted"
+         },
+         {
+          "type": "text",
+          "text": "Нэвтрэх",
+          "font": {
+           "size": 14,
+           "weight": 600
+          },
+          "color": "primary"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
