@@ -24,6 +24,9 @@ const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/^Current password is incorrect$/, 'Одоогийн нууц үг буруу байна.'],
   [/^(Invalid or expired token|Missing access token)$/, 'Нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү.'],
   [/^User not found$/, 'Хэрэглэгч олдсонгүй.'],
+  // зураг (Cloudinary)
+  [/^Image upload is not configured$/, 'Зураг хадгалах үйлчилгээ серверт тохируулагдаагүй байна.'],
+  [/^Image upload failed$/, 'Зураг хуулахад алдаа гарлаа. Дахин оролдоно уу.'],
   // listings
   [/^Listing not found$/, 'Зар олдсонгүй.'],
   [/^Not your listing$/, 'Энэ зар таных биш байна.'],

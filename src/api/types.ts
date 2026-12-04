@@ -123,7 +123,8 @@ export interface LoginInput {
 
 export interface UpdateProfileInput {
   fullName?: string;
-  phone?: string;
+  /** 8–15 цифр. `null` бол утсыг устгана (шалгасан: `IsOptional` null-ийг алгасдаг). */
+  phone?: string | null;
   /** ≤ 500 тэмдэгт. */
   bio?: string;
 }
