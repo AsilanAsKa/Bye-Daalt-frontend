@@ -51,6 +51,8 @@ export const sortLabel: Record<ListingSort, string> = {
   newest: 'Шинэ нь эхэндээ',
   price_asc: 'Үнэ: багаас их',
   price_desc: 'Үнэ: ихээс бага',
+  price_per_sqm_asc: 'м² үнэ: багаас их',
+  price_per_sqm_desc: 'м² үнэ: ихээс бага',
   popular: 'Их үзэлттэй',
 };
 

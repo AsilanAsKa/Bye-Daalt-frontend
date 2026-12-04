@@ -46,7 +46,7 @@ export const NOTIFICATION_TYPES = [
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
-export const LISTING_SORTS = ['newest', 'price_asc', 'price_desc', 'popular'] as const;
+export const LISTING_SORTS = ['newest', 'price_asc', 'price_desc', 'popular', 'price_per_sqm_asc', 'price_per_sqm_desc'] as const;
 export type ListingSort = (typeof LISTING_SORTS)[number];
 
 // ------------------------------------------------------------------ users
