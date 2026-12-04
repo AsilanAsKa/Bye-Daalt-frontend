@@ -46,14 +46,16 @@ export function listingPrice(l: Priced): number | null {
 }
 
 /** Нэгж талбайн үнэ: `pricePerSqm = (RENT ? monthlyRent : salePrice) / areaM2`. */
-export function pricePerSqm(l: Priced & { areaM2: number }): number | null {
+/** Backend-ийн `pricePerSqm`-ийг ашиглана; байхгүй (жишээ нь маягтын урьдчилсан харагдац) бол тооцно. */
+export function pricePerSqm(l: Priced & { areaM2: number; pricePerSqm?: number | null }): number | null {
+  if (l.pricePerSqm !== undefined) return l.pricePerSqm;
   const price = listingPrice(l);
   if (price === null || !l.areaM2) return null;
   return price / l.areaM2;
 }
 
 /** `43 750 ₮/м²`. */
-export function formatPricePerSqm(l: Priced & { areaM2: number }): string {
+export function formatPricePerSqm(l: Priced & { areaM2: number; pricePerSqm?: number | null }): string {
   const v = pricePerSqm(l);
   return v === null ? '—' : `${formatNumber(v)}${NBSP}₮/м²`;
 }

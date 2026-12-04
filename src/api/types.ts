@@ -90,6 +90,17 @@ export interface PublicProfile extends UserContact {
   activeListings: number;
 }
 
+/** `GET /users/me/stats` — төлөв бүр заавал байна (байхгүй бол 0). */
+export interface MyStats {
+  listings: Record<ListingStatus, number>;
+  totalViews: number;
+  /** Миний зарт ирсэн хүсэлтүүд. */
+  received: Record<RequestStatus, number>;
+  /** Миний илгээсэн хүсэлтүүд. */
+  sent: Record<RequestStatus, number>;
+  rating: RatingSummary;
+}
+
 export interface AuthResult {
   accessToken: string;
   user: User;
@@ -160,6 +171,8 @@ export interface ListingCard {
   district: District;
   /** Зураггүй бол null — placeholder харуулна. */
   coverUrl: string | null;
+  /** Бүхэл ₮/м² (backend тооцно), үнэгүй бол null. */
+  pricePerSqm: number | null;
 }
 
 /** `GET /listings`-ийн мөр: нэвтэрсэн үед `isFavorite` үнэн утгатай. */
@@ -180,6 +193,8 @@ export interface ListingMapPoint {
   propertyType: PropertyType;
   monthlyRent: number | null;
   salePrice: number | null;
+  areaM2: number;
+  pricePerSqm: number | null;
   latitude: number;
   longitude: number;
   coverUrl: string | null;
@@ -228,12 +243,46 @@ export interface Listing {
   photos: ListingPhoto[];
   amenities: Amenity[];
   owner: UserContact & { createdAt: string };
+  pricePerSqm: number | null;
 }
 
 /** `GET /listings/:id`. */
 export interface ListingDetail extends Listing {
   isOwner: boolean;
   isFavorite: boolean;
+  /** Дүүргийн ижил төрөл (listingType + propertyType)-ийн ACTIVE зарын дундаж ₮/м², байхгүй бол null. */
+  districtAvgPricePerSqm: number | null;
+  /** Дүүргийн дунджаас зөрүү, %, 1 оронтой (−12.5 = 12.5 % хямд). */
+  diffFromDistrictAvgPct: number | null;
+}
+
+/** 🔓 `GET /listings/compare?ids=` */
+export interface CompareItem extends Listing {
+  isOwner: boolean;
+  isFavorite: boolean;
+  /** Харьцуулж буй заруудын дундаж ₮/м²-ээс зөрүү, %. */
+  diffFromAvgPct: number | null;
+}
+
+export interface CompareResult {
+  listingType: ListingType;
+  /** `ids`-ийн дарааллаар. */
+  items: CompareItem[];
+  summary: {
+    avgPricePerSqm: number | null;
+    /** Хамгийн ашигтай зарын id: хамгийн бага ₮/м², хамгийн бага үнэ, хамгийн том талбай. */
+    best: { pricePerSqm: number | null; price: number | null; area: number | null };
+  };
+}
+
+/** 🔓 `GET /stats/districts` — бүх дүүрэг, зар байхгүй бол 0 ба null. */
+export interface DistrictStats {
+  districtId: number;
+  districtName: string;
+  activeListings: number;
+  avgPricePerSqm: number | null;
+  minPricePerSqm: number | null;
+  maxPricePerSqm: number | null;
 }
 
 /** Хайлтын шүүлтүүр — `GET /listings`, `GET /listings/map`, хадгалсан хайлт. */

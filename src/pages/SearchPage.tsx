@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { Check, ChevronDown, List, Map as MapIcon, RefreshCw, SearchX, X } from 'lucide-react';
@@ -56,7 +56,6 @@ export default function SearchPage() {
     placeholderData: keepPreviousData,
   });
 
-  const areaById = useMemo(() => new Map(list.data?.items.map((l) => [l.id, l.areaM2]) ?? []), [list.data]);
   const selectedPoint = points.data?.find((p) => p.id === selected);
 
   const searchHere = () => {
@@ -172,7 +171,7 @@ export default function SearchPage() {
                 />
               );
             })}
-            {selectedPoint && <ListingPopup point={selectedPoint} areaM2={areaById.get(selectedPoint.id)} onClose={() => setSelected(null)} />}
+            {selectedPoint && <ListingPopup point={selectedPoint} onClose={() => setSelected(null)} />}
           </BaseMap>
           <div className="pointer-events-none absolute left-1/2 top-4 z-[1000] -translate-x-1/2">
             <button

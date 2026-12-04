@@ -1,6 +1,7 @@
 import { apiData, apiPage, json, qs } from './client';
 import type {
   ChangePasswordInput,
+  MyStats,
   PublicProfile,
   ReviewWithAuthor,
   UpdateProfileInput,
@@ -9,6 +10,9 @@ import type {
 
 /** `GET /users/me` */
 export const getMe = () => apiData<User>('/users/me');
+
+/** `GET /users/me/stats` — хяналтын самбарын тоолуурууд. */
+export const getMyStats = () => apiData<MyStats>('/users/me/stats');
 
 /** `PATCH /users/me` */
 export const updateMe = (input: UpdateProfileInput) =>

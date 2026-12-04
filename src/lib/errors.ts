@@ -33,6 +33,7 @@ const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/^Cannot change status from (\w+) to (\w+)$/, 'Зарын төлөв өөрчлөгдсөн байна. Жагсаалтыг шинэчиллээ.'],
   [/^(\w+) is only for (\w+) listings$/, 'Энэ төлөв энэ төрлийн зарт тохирохгүй.'],
   [/^This listing is not active$/, 'Энэ зар идэвхгүй байна.'],
+  [/^Listings must have the same listingType$/, 'Ижил төрлийн (түрээс эсвэл худалдах) зар сонгоно уу.'],
   // photos
   [/^No image uploaded$/, 'Зураг сонгоно уу.'],
   [/^Photo not found$/, 'Зураг олдсонгүй.'],

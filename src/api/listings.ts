@@ -1,5 +1,6 @@
 import { apiData, apiPage, json, qs } from './client';
 import type {
+  CompareResult,
   CreateListingInput,
   Listing,
   ListingCard,
@@ -32,6 +33,10 @@ export const getMyListings = (params: { status?: ListingStatus; page?: number; l
 
 /** 🔓 `GET /listings/:id` — үзсэн тоог backend өөрөө нэмнэ. */
 export const getListing = (id: number) => apiData<ListingDetail>(`/listings/${id}`);
+
+/** 🔓 `GET /listings/compare?ids=` — 2–4 ижил төрлийн зар, view тоолохгүй. */
+export const compareListings = (ids: number[]) =>
+  apiData<CompareResult>(`/listings/compare${qs({ ids })}`);
 
 /** `POST /listings` — `publish: true` бол шууд ACTIVE, үгүй бол DRAFT. */
 export const createListing = (input: CreateListingInput) =>

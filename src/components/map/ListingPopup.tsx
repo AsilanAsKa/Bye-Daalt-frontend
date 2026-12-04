@@ -4,11 +4,8 @@ import { ImageOff } from 'lucide-react';
 import type { ListingMapPoint } from '@/api/types';
 import { formatArea, formatPrice, formatPricePerSqm, listingPrice } from '@/lib/format';
 
-/**
- * Pin дарахад гарах товч карт. `/listings/map`-ийн pin-д талбай (areaM2) байхгүй тул
- * талбай мэдэгдэж байвал (жагсаалтад байгаа зар) л нэгж үнийг харуулна.
- */
-export function ListingPopup({ point, areaM2, onClose }: { point: ListingMapPoint; areaM2?: number; onClose: () => void }) {
+/** Pin дарахад гарах товч карт (pin-д `areaM2`, `pricePerSqm` бий). */
+export function ListingPopup({ point, onClose }: { point: ListingMapPoint; onClose: () => void }) {
   const price = listingPrice(point);
   return (
     <Popup
@@ -32,11 +29,9 @@ export function ListingPopup({ point, areaM2, onClose }: { point: ListingMapPoin
             {point.listingType === 'RENT' && <span className="font-medium"> /сар</span>}
           </span>
           <span className="line-clamp-1 text-[13px] text-text-2">{point.title}</span>
-          {areaM2 !== undefined && (
-            <span className="text-xs text-muted">
-              {formatArea(areaM2)} · {formatPricePerSqm({ ...point, areaM2 })}
-            </span>
-          )}
+          <span className="text-xs text-muted">
+            {formatArea(point.areaM2)} · {formatPricePerSqm(point)}
+          </span>
         </span>
       </Link>
     </Popup>

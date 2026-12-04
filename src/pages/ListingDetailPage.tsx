@@ -43,12 +43,11 @@ import { PageLoader } from '@/components/ui/PageLoader';
 import { Stars } from '@/components/ui/Stars';
 import { useToast } from '@/components/ui/toast-context';
 import { useCompare } from '@/hooks/useCompare';
-import { useDistrictAverage } from '@/hooks/useDistrictAverage';
 import { useFavoriteToggle } from '@/hooks/useFavorite';
 import { useListingActions } from '@/hooks/useListingActions';
 import { amenityIcon } from '@/lib/amenityIcons';
 import { errorMessage, isApiError } from '@/lib/errors';
-import { formatArea, formatDate, formatNumber, formatPrice, formatPricePerSqm, listingPrice, pricePerSqm } from '@/lib/format';
+import { formatArea, formatDate, formatNumber, formatPrice, formatPricePerSqm, listingPrice } from '@/lib/format';
 import { listingStatusLabel, listingStatusTone, listingTypeLabel, listingTypeTone, propertyTypeLabel } from '@/lib/labels';
 import { statusActions } from '@/lib/listingStatus';
 import { toSearchString } from '@/lib/searchParams';
@@ -215,14 +214,16 @@ function Specs({ listing }: { listing: ListingDetail }) {
   );
 }
 
-/** «43 750 ₮/м²/сар — дүүргийн дунджаас 3.4% өндөр» — дундажийг frontend тооцно. */
+/**
+ * «43 750 ₮/м²/сар — дүүргийн дунджаас 3.4% өндөр». Дундаж, зөрүүг backend өгнө
+ * (дүүргийн ижил listingType + propertyType-ийн ACTIVE зарууд).
+ */
 function PriceInsight({ listing }: { listing: ListingDetail }) {
   const { has, toggle } = useCompare();
-  const avg = useDistrictAverage(listing.district.id, listing.listingType);
-  const ppsqm = pricePerSqm(listing);
-  if (ppsqm === null) return null;
+  const avg = listing.districtAvgPricePerSqm;
+  const diff = listing.diffFromDistrictAvgPct;
+  if (listing.pricePerSqm === null) return null;
   const rent = listing.listingType === 'RENT';
-  const diff = avg ? ((ppsqm - avg) / avg) * 100 : null;
   const inCompare = has(listing.id);
   const Trend = diff !== null && diff < 0 ? TrendingDown : TrendingUp;
 
@@ -235,12 +236,12 @@ function PriceInsight({ listing }: { listing: ListingDetail }) {
         <p className="text-[17px] font-bold text-primary">
           {formatPricePerSqm(listing)}
           {rent && '/сар'}
-          {diff !== null && Math.abs(diff) >= 0.05 && ` — дүүргийн дунджаас ${Math.abs(diff).toFixed(1)}% ${diff > 0 ? 'өндөр' : 'бага'}`}
-          {diff !== null && Math.abs(diff) < 0.05 && ' — дүүргийн дундажтай тэнцүү'}
+          {diff !== null && diff !== 0 && ` — дүүргийн дунджаас ${Math.abs(diff).toFixed(1)}% ${diff > 0 ? 'өндөр' : 'бага'}`}
+          {diff === 0 && ' — дүүргийн дундажтай тэнцүү'}
         </p>
         <p className="mt-0.5 text-[13px] text-text-2">
-          {avg
-            ? `${listing.district.name} дүүргийн ${rent ? 'түрээсийн' : 'худалдах'} дундаж ${formatNumber(avg)} ₮/м². `
+          {avg !== null
+            ? `${listing.district.name} дүүргийн ${rent ? 'түрээсийн' : 'худалдах'} «${propertyTypeLabel[listing.propertyType]}» зарын дундаж ${formatNumber(avg)} ₮/м². `
             : ''}
           Нэгж үнэ = {rent ? 'сарын түрээс' : 'үнэ'} ÷ талбай.
         </p>

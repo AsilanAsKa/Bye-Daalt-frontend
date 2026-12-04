@@ -1,4 +1,4 @@
-import type { ListingQuery, ListingStatus, RequestStatus } from './types';
+import type { ListingQuery, ListingStatus, ListingType, PropertyType, RequestStatus } from './types';
 
 /** TanStack Query-ийн түлхүүрүүд нэг дор — invalidate хийхэд хэрэглэнэ. */
 export const qk = {
@@ -11,6 +11,9 @@ export const qk = {
   listingMap: (q: object) => ['listings', 'map', q] as const,
   listing: (id: number) => ['listings', 'detail', id] as const,
   myListings: (status?: ListingStatus) => ['listings', 'mine', status ?? 'all'] as const,
+  compare: (ids: number[]) => ['listings', 'compare', ids] as const,
+  districtStats: (listingType: ListingType, propertyType?: PropertyType) =>
+    ['stats', 'districts', listingType, propertyType ?? 'all'] as const,
 
   favorites: ['favorites'] as const,
   savedSearches: ['saved-searches'] as const,
@@ -21,6 +24,7 @@ export const qk = {
     ['rental-requests', 'received', status ?? 'all'] as const,
   rentalRequest: (id: number) => ['rental-requests', 'detail', id] as const,
 
+  myStats: ['users', 'me', 'stats'] as const,
   user: (id: number) => ['users', id] as const,
   userReviews: (id: number) => ['users', id, 'reviews'] as const,
 

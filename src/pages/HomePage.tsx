@@ -4,7 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Columns3, Map, MessageCircle, Plus, Search } from 'lucide-react';
 import { searchListings } from '@/api/listings';
 import { qk } from '@/api/queryKeys';
-import type { District, ListingType, PropertyType } from '@/api/types';
+import { getDistrictStats } from '@/api/stats';
+import type { District, DistrictStats, ListingType, PropertyType } from '@/api/types';
 import { ListingCard, ListingCardSkeleton } from '@/components/listing/ListingCard';
 import { Badge } from '@/components/ui/Badge';
 import { Button, LinkButton } from '@/components/ui/Button';
@@ -15,11 +16,11 @@ import { Segmented } from '@/components/ui/Segmented';
 import { useDistricts } from '@/hooks/useLookups';
 import { useFavoriteToggle } from '@/hooks/useFavorite';
 import { designPhotos } from '@/lib/designPhotos';
-import { formatNumber, pricePerSqm } from '@/lib/format';
+import { formatNumber } from '@/lib/format';
 import { listingTypeLabel, propertyTypeLabel, toOptions } from '@/lib/labels';
 import { PRICE_RANGES, ROOM_OPTIONS, toSearchString } from '@/lib/searchParams';
 
-/** 00 Нүүр хуудас — 🔓 `GET /listings?sort=newest&limit=4`, 🔓 `GET /districts`. */
+/** 00 Нүүр хуудас — 🔓 `GET /listings?sort=newest&limit=4`, 🔓 `GET /districts`, 🔓 `GET /stats/districts`. */
 export default function HomePage() {
   return (
     <>
@@ -201,6 +202,11 @@ const FEATURED_DISTRICTS: { name: string; photo: string }[] = [
 
 function DistrictSection() {
   const { data: districts = [] } = useDistricts();
+  const { data: stats } = useQuery({
+    queryKey: qk.districtStats('RENT'),
+    queryFn: () => getDistrictStats({ listingType: 'RENT' }),
+    staleTime: 5 * 60_000,
+  });
   const featured = FEATURED_DISTRICTS.map((f) => ({ ...f, district: districts.find((d) => d.name === f.name) })).filter(
     (f): f is typeof f & { district: District } => !!f.district,
   );
@@ -213,26 +219,32 @@ function DistrictSection() {
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {featured.map((f) => (
-          <DistrictCard key={f.district.id} district={f.district} photo={f.photo} />
+          <DistrictCard
+            key={f.district.id}
+            district={f.district}
+            photo={f.photo}
+            stats={stats?.find((s) => s.districtId === f.district.id)}
+            loading={!stats}
+          />
         ))}
       </div>
     </section>
   );
 }
 
-/**
- * Дүүргийн дундаж ₮/м² backend-д байхгүй → дүүргийн сүүлийн 50 хүртэлх идэвхтэй түрээсийн
- * зараас frontend дээр тооцно (backend-ээс хүсэх: дүүргийн статистикийн endpoint).
- */
-function DistrictCard({ district, photo }: { district: District; photo: string }) {
-  const query = { listingType: 'RENT' as const, districtIds: [district.id], limit: 50 };
-  const { data } = useQuery({
-    queryKey: qk.listingSearch(query),
-    queryFn: () => searchListings(query),
-    staleTime: 5 * 60_000,
-  });
-  const values = data?.items.map(pricePerSqm).filter((v): v is number => v !== null) ?? [];
-  const avg = values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
+/** Идэвхтэй түрээсийн зарын тоо, дундаж ₮/м² — 🔓 `GET /stats/districts?listingType=RENT`. */
+function DistrictCard({
+  district,
+  photo,
+  stats,
+  loading,
+}: {
+  district: District;
+  photo: string;
+  stats?: DistrictStats;
+  loading: boolean;
+}) {
+  const avg = stats?.avgPricePerSqm ?? null;
 
   return (
     <Link
@@ -244,7 +256,7 @@ function DistrictCard({ district, photo }: { district: District; photo: string }
       <div className="relative p-[18px]">
         <p className="text-xl font-bold text-surface">{district.name}</p>
         <p className="text-[13px] text-border">
-          {data ? `${formatNumber(data.meta.total)} зар` : '…'}
+          {loading ? '…' : `${formatNumber(stats?.activeListings ?? 0)} зар`}
           {avg !== null && ` · ${formatNumber(avg)} ₮/м²`}
         </p>
       </div>

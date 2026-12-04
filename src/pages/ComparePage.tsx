@@ -1,51 +1,56 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { useQueries } from '@tanstack/react-query';
-import { Check, Columns3, ImageOff, Plus, Search, Trash2, X } from 'lucide-react';
-import { getListing } from '@/api/listings';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { AlertTriangle, Check, Columns3, ImageOff, Plus, Search, Trash2, X } from 'lucide-react';
+import { compareListings } from '@/api/listings';
 import { qk } from '@/api/queryKeys';
-import type { ListingDetail } from '@/api/types';
+import type { CompareItem, CompareResult } from '@/api/types';
 import { Badge } from '@/components/ui/Badge';
-import { LinkButton } from '@/components/ui/Button';
+import { Button, LinkButton } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { useConfirm } from '@/components/ui/confirm-context';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { COMPARE_MAX, COMPARE_MIN, compareStore, useCompareItems } from '@/lib/compareStore';
-import { isApiError } from '@/lib/errors';
-import { formatArea, formatNumber, formatPrice, listingPrice, pricePerSqm } from '@/lib/format';
+import { COMPARE_MAX, COMPARE_MIN, compareStore, useCompareItems, type CompareItem as CompareEntry } from '@/lib/compareStore';
+import { errorMessage, isApiError } from '@/lib/errors';
+import { formatArea, formatNumber, formatPrice, listingPrice } from '@/lib/format';
 import { toSearchString } from '@/lib/searchParams';
 
 /**
- * 05 Зар харьцуулах — backend-д харьцуулалтын endpoint байхгүй.
- * Сонгосон 2–4 зар бүрийг 🔓 `GET /listings/:id`-ээр татаж, нэгж үнэ, дундаж, дунджаас зөрүү,
- * мөр бүрийн хамгийн ашигтай утгыг frontend дээр тооцно.
+ * 05 Зар харьцуулах — сонгосон id-нууд frontend-ийн store-д (localStorage), өгөгдөл нь
+ * 🔓 `GET /listings/compare?ids=`. Нэгж үнэ, дундаж, дунджаас зөрүү, хамгийн ашигтай
+ * ₮/м² · үнэ · талбайг backend өгнө; бусад мөрийн (он, барьцаа…) тодруулгыг frontend хийнэ.
  */
 export default function ComparePage() {
   const items = useCompareItems();
   const confirm = useConfirm();
   const [onlyDiff, setOnlyDiff] = useState(false);
 
-  const results = useQueries({
-    queries: items.map((i) => ({ queryKey: qk.listing(i.id), queryFn: () => getListing(i.id), staleTime: 60_000 })),
+  const ids = items.map((i) => i.id);
+  const result = useQuery({
+    queryKey: qk.compare(ids),
+    queryFn: () => compareListings(ids),
+    enabled: ids.length >= COMPARE_MIN,
+    staleTime: 60_000,
+    placeholderData: keepPreviousData,
   });
 
-  const loaded = results.map((r) => r.data).filter((l): l is ListingDetail => !!l);
+  // Зар хасах үед өмнөх хариуг түр харуулна — зөвхөн одоо сонгосон байгааг нь.
+  const loaded = (result.data?.items ?? []).filter((l) => ids.includes(l.id));
+  const summary = result.data?.summary;
   const listingType = items[0]?.listingType ?? 'RENT';
   const rent = listingType === 'RENT';
 
-  const ppsqm = loaded.map((l) => pricePerSqm(l)).filter((v): v is number => v !== null);
-  const avg = ppsqm.length ? ppsqm.reduce((a, b) => a + b, 0) / ppsqm.length : null;
-  const best = ppsqm.length ? Math.min(...ppsqm) : null;
-  const max = ppsqm.length ? Math.max(...ppsqm) : 0;
+  const avg = summary?.avgPricePerSqm ?? null;
+  const bestPpsqmId = summary?.best.pricePerSqm ?? null;
+  const max = Math.max(0, ...loaded.map((l) => l.pricePerSqm ?? 0));
 
-  const rows = buildRows(loaded, rent, avg);
+  const rows = buildRows(loaded, rent, summary);
   const shown = onlyDiff ? rows.filter((r) => !allEqual(r.keys)) : rows;
 
   if (items.length < COMPARE_MIN) {
     return (
-      <div className="mx-auto w-full max-w-frame px-4 pb-20 pt-10 sm:px-6 xl:px-page">
-        <h1 className="text-[32px] font-bold tracking-display text-text">Зар харьцуулах</h1>
+      <Page>
         <EmptyState
           className="mt-8 rounded-lg border border-dashed border-border-strong bg-surface"
           icon={Columns3}
@@ -57,19 +62,23 @@ export default function ComparePage() {
             </LinkButton>
           }
         />
-      </div>
+      </Page>
+    );
+  }
+
+  if (result.isError && !result.data) {
+    return (
+      <Page>
+        <CompareError error={result.error} items={items} onRetry={() => result.refetch()} />
+      </Page>
     );
   }
 
   const cols = `minmax(150px,220px) repeat(${items.length + (items.length < COMPARE_MAX ? 1 : 0)}, minmax(200px,1fr))`;
 
   return (
-    <div className="mx-auto w-full max-w-frame px-4 pb-20 pt-10 sm:px-6 xl:px-page">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[32px] font-bold tracking-display text-text">Зар харьцуулах</h1>
-          <p className="mt-1 text-[15px] text-muted">Ижил төрлийн 2–4 зарыг нэгж талбайн үнээр нь жишнэ</p>
-        </div>
+    <Page
+      actions={
         <div className="flex items-center gap-6">
           <Checkbox checked={onlyDiff} onChange={setOnlyDiff} label="Зөвхөн ялгааг харуулах" />
           <button
@@ -85,8 +94,8 @@ export default function ComparePage() {
             Бүгдийг цэвэрлэх
           </button>
         </div>
-      </div>
-
+      }
+    >
       {/* ------------------------------------------------ дундаж нэгж үнэ */}
       <section className="mt-8 grid grid-cols-1 gap-6 rounded-lg border border-border bg-surface p-7 md:grid-cols-[260px_1fr]">
         <div>
@@ -95,29 +104,31 @@ export default function ComparePage() {
           <p className="text-xs text-subtle">{rent ? 'сарын түрээс' : 'үнэ'} ÷ талбай</p>
         </div>
         <ul className="flex flex-col justify-center gap-3">
-          {loaded.map((l) => {
-            const v = pricePerSqm(l);
-            const isBest = v !== null && v === best;
-            return (
-              <li key={l.id} className="grid grid-cols-[minmax(0,180px)_1fr_auto] items-center gap-4 text-sm">
-                <span className="truncate text-text">{l.title}</span>
-                <span className="h-2 overflow-hidden rounded-full bg-surface-2">
-                  <span className={`block h-full rounded-full ${isBest ? 'bg-success' : 'bg-primary'}`} style={{ width: v && max ? `${(v / max) * 100}%` : 0 }} />
-                </span>
-                <span className={`w-[120px] text-right font-semibold ${isBest ? 'text-success' : 'text-text'}`}>{v !== null ? `${formatNumber(v)} ₮/м²` : '—'}</span>
-              </li>
-            );
-          })}
+          {loaded.length
+            ? loaded.map((l) => {
+                const v = l.pricePerSqm;
+                const isBest = v !== null && l.id === bestPpsqmId;
+                return (
+                  <li key={l.id} className="grid grid-cols-[minmax(0,180px)_1fr_auto] items-center gap-4 text-sm">
+                    <span className="truncate text-text">{l.title}</span>
+                    <span className="h-2 overflow-hidden rounded-full bg-surface-2">
+                      <span className={`block h-full rounded-full ${isBest ? 'bg-success' : 'bg-primary'}`} style={{ width: v && max ? `${(v / max) * 100}%` : 0 }} />
+                    </span>
+                    <span className={`w-[120px] text-right font-semibold ${isBest ? 'text-success' : 'text-text'}`}>{v !== null ? `${formatNumber(v)} ₮/м²` : '—'}</span>
+                  </li>
+                );
+              })
+            : items.map((i) => <Skeleton key={i.id} className="h-5 w-full" />)}
         </ul>
       </section>
 
       {/* ------------------------------------------------ хүснэгт */}
-      <section className="mt-6 overflow-x-auto rounded-lg border border-border bg-surface">
+      <section className={`mt-6 overflow-x-auto rounded-lg border border-border bg-surface ${result.isPlaceholderData ? 'opacity-70' : ''}`}>
         <div className="min-w-max" role="table" aria-label="Зарын харьцуулалт">
           <div className="grid gap-x-6 px-6 pb-4 pt-4" style={{ gridTemplateColumns: cols }} role="row">
             <span role="columnheader" />
-            {items.map((item, i) => (
-              <ColumnHead key={item.id} item={item} result={results[i]} />
+            {items.map((item) => (
+              <ColumnHead key={item.id} item={item} listing={loaded.find((l) => l.id === item.id)} />
             ))}
             {items.length < COMPARE_MAX && (
               <Link
@@ -146,7 +157,16 @@ export default function ComparePage() {
               {items.length < COMPARE_MAX && <span />}
             </div>
           ))}
-          {onlyDiff && !shown.length && <p className="px-6 py-8 text-center text-sm text-muted">Бүх үзүүлэлт ижил байна.</p>}
+          {!loaded.length &&
+            Array.from({ length: 4 }, (_, i) => (
+              <div key={i} className="grid gap-x-6 px-6 py-5" style={{ gridTemplateColumns: cols }}>
+                <Skeleton className="h-4 w-28" />
+                {items.map((item) => (
+                  <Skeleton key={item.id} className="h-5 w-24" />
+                ))}
+              </div>
+            ))}
+          {onlyDiff && loaded.length > 0 && !shown.length && <p className="px-6 py-8 text-center text-sm text-muted">Бүх үзүүлэлт ижил байна.</p>}
 
           <div className="grid gap-x-6 px-6 pb-6 pt-4" style={{ gridTemplateColumns: cols }}>
             <span />
@@ -159,18 +179,66 @@ export default function ComparePage() {
         </div>
       </section>
       <p className="mt-3 text-xs text-muted">Ногоон өнгө — тухайн мөрийн хамгийн ашигтай утга (үнэ бага, талбай их).</p>
+    </Page>
+  );
+}
+
+function Page({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-frame px-4 pb-20 pt-10 sm:px-6 xl:px-page">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-[32px] font-bold tracking-display text-text">Зар харьцуулах</h1>
+          <p className="mt-1 text-[15px] text-muted">Ижил төрлийн 2–4 зарыг нэгж талбайн үнээр нь жишнэ</p>
+        </div>
+        {actions}
+      </div>
+      {children}
     </div>
   );
 }
 
-function ColumnHead({ item, result }: { item: { id: number; title: string; coverUrl: string | null }; result: { data?: ListingDetail; error: unknown; isPending: boolean } }) {
-  const gone = isApiError(result.error, 'NOT_FOUND');
-  const l = result.data;
+/**
+ * 404 — сонгосон зарын аль нэг нь устгагдсан эсвэл нуугдсан (аль нь болохыг backend хэлэхгүй).
+ * Хэрэглэгч жагсаалтаас хасаад дахин оролдоно.
+ */
+function CompareError({ error, items, onRetry }: { error: unknown; items: CompareEntry[]; onRetry: () => void }) {
+  const gone = isApiError(error, 'NOT_FOUND');
+  return (
+    <div className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-4 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-danger-50 text-danger">
+        <AlertTriangle size={22} />
+      </span>
+      <p className="text-lg font-bold text-text">{gone ? 'Сонгосон зарын нэг нь олдсонгүй' : 'Харьцуулалтыг ачаалж чадсангүй'}</p>
+      <p className="text-sm text-muted">
+        {gone ? 'Устгагдсан эсвэл нуугдсан зарыг доороос хасаад дахин оролдоно уу.' : errorMessage(error)}
+      </p>
+      <ul className="flex w-full flex-col gap-2">
+        {items.map((item) => (
+          <li key={item.id} className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface px-4 py-3 text-sm">
+            <Link to={`/listings/${item.id}`} className="truncate text-text hover:text-primary">
+              {item.title}
+            </Link>
+            <button type="button" onClick={() => compareStore.remove(item.id)} className="flex shrink-0 items-center gap-1 font-semibold text-text-2 hover:text-danger">
+              <X size={14} /> Хасах
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Button variant="secondary" size="sm" onClick={onRetry}>
+        Дахин оролдох
+      </Button>
+    </div>
+  );
+}
+
+function ColumnHead({ item, listing: l }: { item: CompareEntry; listing?: CompareItem }) {
+  const cover = l?.photos[0]?.url ?? item.coverUrl;
   return (
     <div role="columnheader" className="flex flex-col gap-2">
       <div className="relative h-[150px] overflow-hidden rounded-md bg-surface-2">
-        {(l?.photos[0]?.url ?? item.coverUrl) ? (
-          <img src={l?.photos[0]?.url ?? item.coverUrl!} alt="" className="h-full w-full object-cover" />
+        {cover ? (
+          <img src={cover} alt="" className="h-full w-full object-cover" />
         ) : (
           <span className="flex h-full items-center justify-center text-subtle">
             <ImageOff size={24} />
@@ -188,9 +256,7 @@ function ColumnHead({ item, result }: { item: { id: number; title: string; cover
       <Link to={`/listings/${item.id}`} className="line-clamp-1 text-[15px] font-semibold text-text hover:text-primary">
         {item.title}
       </Link>
-      <p className="text-[13px] text-muted">
-        {gone ? 'Зар олдсонгүй (устгагдсан эсвэл нуугдсан)' : l ? `${l.district.name} дүүрэг${l.khoroo ? ` · ${l.khoroo}` : ''}` : '…'}
-      </p>
+      <p className="text-[13px] text-muted">{l ? `${l.district.name} дүүрэг${l.khoroo ? ` · ${l.khoroo}` : ''}` : '…'}</p>
     </div>
   );
 }
@@ -219,51 +285,67 @@ function allEqual(keys: (string | number | null)[]) {
   return keys.every((k) => k === keys[0]);
 }
 
-/** Тоон мөр: хамгийн ашигтай (min эсвэл max) утгыг ногооноор. */
-function numericRow(label: string, values: (number | null)[], format: (v: number) => string, better: 'min' | 'max'): Row {
+/**
+ * Тоон мөр: хамгийн ашигтай утгыг ногооноор. `bestId` өгвөл (backend-ийн `summary.best`) түүнийг,
+ * үгүй бол min/max-ыг frontend тооцно. Бүх утга ижил бол тодруулахгүй.
+ */
+function numericRow(
+  label: string,
+  listings: CompareItem[],
+  valueOf: (l: CompareItem) => number | null,
+  format: (v: number) => string,
+  better: 'min' | 'max',
+  bestId?: number | null,
+): Row {
+  const values = listings.map(valueOf);
   const nums = values.filter((v): v is number => v !== null);
-  const target = nums.length > 1 && !allEqual(nums) ? (better === 'min' ? Math.min(...nums) : Math.max(...nums)) : null;
+  const highlight = nums.length > 1 && !allEqual(nums);
+  const target = better === 'min' ? Math.min(...nums) : Math.max(...nums);
+  const isBest = (l: CompareItem, v: number) => highlight && (bestId !== undefined ? l.id === bestId : v === target);
   return {
     label,
     keys: values,
-    cells: values.map((v) =>
-      v === null ? <span className="text-subtle">—</span> : <span className={v === target ? 'font-semibold text-success' : ''}>{format(v)}</span>,
-    ),
+    cells: listings.map((l, i) => {
+      const v = values[i];
+      return v === null ? <span className="text-subtle">—</span> : <span className={isBest(l, v) ? 'font-semibold text-success' : ''}>{format(v)}</span>;
+    }),
   };
 }
 
-function buildRows(listings: ListingDetail[], rent: boolean, avg: number | null): Row[] {
+function buildRows(listings: CompareItem[], rent: boolean, summary: CompareResult['summary'] | undefined): Row[] {
   const rows: Row[] = [];
-  const pp = listings.map((l) => pricePerSqm(l));
-  const bestPp = pp.filter((v): v is number => v !== null);
-  const minPp = bestPp.length ? Math.min(...bestPp) : null;
+  const best = summary?.best;
+  const known = listings.map((l) => l.pricePerSqm).filter((v): v is number => v !== null);
+  const highlightPpsqm = known.length > 1 && !allEqual(known);
 
-  rows.push(numericRow(rent ? 'Сарын түрээс' : 'Үнэ', listings.map(listingPrice), (v) => formatPrice(v), 'min'));
+  rows.push(numericRow(rent ? 'Сарын түрээс' : 'Үнэ', listings, listingPrice, (v) => formatPrice(v), 'min', best?.price));
   rows.push({
     label: 'Нэгж талбайн үнэ',
-    keys: pp.map((v) => (v === null ? null : Math.round(v))),
-    cells: pp.map((v) =>
-      v === null ? (
+    keys: listings.map((l) => l.pricePerSqm),
+    cells: listings.map((l) =>
+      l.pricePerSqm === null ? (
         '—'
-      ) : v === minPp && bestPp.length > 1 ? (
+      ) : highlightPpsqm && l.id === best?.pricePerSqm ? (
         <span className="flex flex-wrap items-center gap-2 font-semibold text-success">
-          {formatNumber(v)} ₮/м² <Badge tone="green">Хамгийн ашигтай</Badge>
+          {formatNumber(l.pricePerSqm)} ₮/м² <Badge tone="green">Хамгийн ашигтай</Badge>
         </span>
       ) : (
-        <span className="font-semibold">{formatNumber(v)} ₮/м²</span>
+        <span className="font-semibold">{formatNumber(l.pricePerSqm)} ₮/м²</span>
       ),
     ),
   });
   rows.push({
     label: 'Дунджаас зөрүү',
-    keys: pp.map((v) => (v === null || !avg ? null : Math.round(((v - avg) / avg) * 1000))),
-    cells: pp.map((v) => {
-      if (v === null || !avg) return '—';
-      const d = ((v - avg) / avg) * 100;
-      return <span className={`font-semibold ${d > 0 ? 'text-danger' : d < 0 ? 'text-success' : 'text-text'}`}>{`${d > 0 ? '+' : ''}${d.toFixed(1)}%`}</span>;
-    }),
+    keys: listings.map((l) => l.diffFromAvgPct),
+    cells: listings.map(({ diffFromAvgPct: d }) =>
+      d === null ? (
+        '—'
+      ) : (
+        <span className={`font-semibold ${d > 0 ? 'text-danger' : d < 0 ? 'text-success' : 'text-text'}`}>{`${d > 0 ? '+' : ''}${d.toFixed(1)}%`}</span>
+      ),
+    ),
   });
-  rows.push(numericRow('Талбай', listings.map((l) => l.areaM2), formatArea, 'max'));
+  rows.push(numericRow('Талбай', listings, (l) => l.areaM2, formatArea, 'max', best?.area));
   rows.push({
     label: 'Өрөө / угаалгын',
     keys: listings.map((l) => `${l.rooms ?? '—'}/${l.bathrooms ?? '—'}`),
@@ -275,10 +357,10 @@ function buildRows(listings: ListingDetail[], rent: boolean, avg: number | null)
     cells: listings.map((l) => (l.floor === null ? '—' : l.totalFloors ? `${l.floor}/${l.totalFloors}` : String(l.floor))),
   });
   rows.push({ label: 'Дүүрэг', keys: listings.map((l) => l.district.name), cells: listings.map((l) => l.district.name) });
-  rows.push(numericRow('Ашиглалтад орсон он', listings.map((l) => l.yearBuilt), String, 'max'));
+  rows.push(numericRow('Ашиглалтад орсон он', listings, (l) => l.yearBuilt, String, 'max'));
   if (rent) {
-    rows.push(numericRow('Барьцаа', listings.map((l) => l.deposit ?? 0), (v) => formatPrice(v), 'min'));
-    rows.push(numericRow('Хамгийн бага хугацаа', listings.map((l) => l.minMonths), (v) => `${v} сар`, 'min'));
+    rows.push(numericRow('Барьцаа', listings, (l) => l.deposit ?? 0, (v) => formatPrice(v), 'min'));
+    rows.push(numericRow('Хамгийн бага хугацаа', listings, (l) => l.minMonths, (v) => `${v} сар`, 'min'));
     rows.push({
       label: 'Ашиглалтын зардал',
       keys: listings.map((l) => String(l.utilitiesIncluded)),
