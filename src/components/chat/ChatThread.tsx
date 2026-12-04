@@ -5,6 +5,7 @@ import { ArrowLeft, Loader2, MessageSquareOff, Send } from 'lucide-react';
 import { getConversation, markConversationRead, sendMessage } from '@/api/conversations';
 import { qk } from '@/api/queryKeys';
 import type { Conversation, Message } from '@/api/types';
+import { markChatNotificationsRead } from '@/components/notifications/useNotificationActions';
 import { Avatar } from '@/components/ui/Avatar';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -51,7 +52,10 @@ export function ChatThread({ id, myId }: { id: number; myId: number }) {
       if (markedRef.current === key) return;
       markedRef.current = key;
       markConversationRead(id)
-        .then(() => clearUnread(qc, id))
+        .then(() => {
+          clearUnread(qc, id);
+          return markChatNotificationsRead(qc, id).catch(() => undefined);
+        })
         .catch(() => {
           markedRef.current = undefined;
         });
