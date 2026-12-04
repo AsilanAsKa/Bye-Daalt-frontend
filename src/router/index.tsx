@@ -1,0 +1,49 @@
+import { lazy } from 'react';
+import { createBrowserRouter } from 'react-router-dom';
+import { AppLayout } from '@/components/layout/AppLayout';
+import RouteErrorPage from '@/pages/RouteErrorPage';
+import type { RouteHandle } from './handle';
+
+const HomePage = lazy(() => import('@/pages/HomePage'));
+const SearchPage = lazy(() => import('@/pages/SearchPage'));
+const MapPage = lazy(() => import('@/pages/MapPage'));
+const ListingDetailPage = lazy(() => import('@/pages/ListingDetailPage'));
+const ListingFormPage = lazy(() => import('@/pages/ListingFormPage'));
+const ComparePage = lazy(() => import('@/pages/ComparePage'));
+const SavedPage = lazy(() => import('@/pages/SavedPage'));
+const LoginPage = lazy(() => import('@/pages/LoginPage'));
+const RegisterPage = lazy(() => import('@/pages/RegisterPage'));
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
+const ChatPage = lazy(() => import('@/pages/ChatPage'));
+const NotificationsPage = lazy(() => import('@/pages/NotificationsPage'));
+const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+
+const fullHeight: RouteHandle = { footer: false };
+
+// Route-ууд docs/screen_endpoint_map.md-ийн дагуу.
+// Token шаардлагатай хуудсуудыг 2-р алхамд ProtectedRoute-ээр хамгаална.
+export const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    errorElement: <RouteErrorPage />,
+    children: [
+      { path: '/', element: <HomePage />, handle: { header: 'transparent' } satisfies RouteHandle },
+      { path: '/search', element: <SearchPage />, handle: fullHeight },
+      { path: '/map', element: <MapPage />, handle: fullHeight },
+      { path: '/listings/new', element: <ListingFormPage /> },
+      { path: '/listings/:id', element: <ListingDetailPage /> },
+      { path: '/listings/:id/edit', element: <ListingFormPage /> },
+      { path: '/compare', element: <ComparePage /> },
+      { path: '/saved', element: <SavedPage /> },
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
+      { path: '/dashboard', element: <DashboardPage /> },
+      { path: '/chat', element: <ChatPage />, handle: fullHeight },
+      { path: '/chat/:id', element: <ChatPage />, handle: fullHeight },
+      { path: '/notifications', element: <NotificationsPage /> },
+      { path: '/profile', element: <ProfilePage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]);
