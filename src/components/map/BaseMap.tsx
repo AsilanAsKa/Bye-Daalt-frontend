@@ -86,7 +86,9 @@ function ClickWatcher({ onClick }: { onClick: (lat: number, lng: number) => void
 
 function ReadyHook({ onReady }: { onReady: (map: LeafletMap) => void }) {
   const map = useMap();
-  useEffect(() => onReady(map), [map, onReady]);
+  useEffect(() => {
+    onReady(map);
+  }, [map, onReady]);
   return null;
 }
 
