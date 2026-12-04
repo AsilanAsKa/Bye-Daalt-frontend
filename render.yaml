@@ -1,0 +1,24 @@
+# Render Blueprint: Render → New → Blueprint → pick this repo.
+# Static site (Vite build). VITE_* values are baked in at build time.
+services:
+  - type: web
+    name: team10-frontend
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # SPA: /chat/1, /listings/5 гэх мэт шууд холбоосыг index.html-ээр нээнэ.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: VITE_API_URL
+        value: https://real-estate-api-a1ti.onrender.com/api
+      - key: VITE_WS_URL
+        value: https://real-estate-api-a1ti.onrender.com
