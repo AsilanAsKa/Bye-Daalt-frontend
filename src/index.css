@@ -14,3 +14,19 @@
     @apply outline-2 outline-offset-2 outline-primary;
   }
 }
+
+/* Leaflet popup — газрын зураг дээрх зарын карт (01, 02 дэлгэц). */
+@layer components {
+  .listing-popup .leaflet-popup-content-wrapper {
+    @apply rounded-lg p-0 shadow-popover;
+  }
+  .listing-popup .leaflet-popup-content {
+    @apply m-0 w-auto;
+  }
+  .listing-popup .leaflet-popup-tip-container {
+    @apply hidden;
+  }
+  .leaflet-container {
+    @apply font-sans;
+  }
+}

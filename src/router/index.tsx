@@ -22,6 +22,7 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 const fullHeight: RouteHandle = { footer: false };
+const authPage: RouteHandle = { header: 'none', footer: false };
 
 // Route-ууд docs/screen_endpoint_map.md-ийн дагуу.
 // Token шаардлагатай хуудсууд ProtectedRoute дотор (нэвтрээгүй бол /login руу).
@@ -45,8 +46,8 @@ export const router = createBrowserRouter([
       {
         element: <GuestRoute />,
         children: [
-          { path: '/login', element: <LoginPage /> },
-          { path: '/register', element: <RegisterPage /> },
+          { path: '/login', element: <LoginPage />, handle: authPage },
+          { path: '/register', element: <RegisterPage />, handle: authPage },
         ],
       },
 
