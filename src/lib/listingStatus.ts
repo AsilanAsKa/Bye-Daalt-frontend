@@ -32,7 +32,7 @@ export interface StatusAction {
 export function statusActions(listing: { status: ListingStatus; listingType: ListingType }): StatusAction[] {
   const actions: StatusAction[] = [];
   if (canChangeStatus(listing, 'ACTIVE')) {
-    actions.push({ to: 'ACTIVE', label: listing.status === 'DRAFT' ? 'Нийтлэх' : 'Дахин нийтлэх' });
+    actions.push({ to: 'ACTIVE', label: listing.status === 'RENTED' ? 'Дахин нийтлэх' : 'Нийтлэх' });
   }
   if (canChangeStatus(listing, 'INACTIVE')) actions.push({ to: 'INACTIVE', label: 'Нуух' });
   if (canChangeStatus(listing, 'RENTED')) actions.push({ to: 'RENTED', label: 'Түрээслэгдсэн' });

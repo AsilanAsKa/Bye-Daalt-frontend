@@ -9,13 +9,16 @@ import '@fontsource/inter/700.css';
 import './index.css';
 import { queryClient } from '@/lib/queryClient';
 import { ToastProvider } from '@/components/ui/ToastProvider';
+import { ConfirmProvider } from '@/components/ui/ConfirmProvider';
 import { router } from '@/router';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
-        <RouterProvider router={router} />
+        <ConfirmProvider>
+          <RouterProvider router={router} />
+        </ConfirmProvider>
       </ToastProvider>
     </QueryClientProvider>
   </StrictMode>,

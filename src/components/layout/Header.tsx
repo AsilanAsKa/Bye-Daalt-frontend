@@ -15,6 +15,9 @@ import {
 import { useAuth } from '@/auth/useAuth';
 import { useToast } from '@/components/ui/toast-context';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { Avatar } from '@/components/ui/Avatar';
+import { useCompareItems } from '@/lib/compareStore';
+import { useUnreadChats, useUnreadNotifications } from '@/hooks/useBadges';
 import { Logo } from './Logo';
 
 export type HeaderVariant = 'solid' | 'transparent';
@@ -22,12 +25,6 @@ export type HeaderVariant = 'solid' | 'transparent';
 interface HeaderProps {
   /** `transparent` нь нүүр хуудасны hero дээрх тунгалаг хувилбар. */
   variant?: HeaderVariant;
-  /** Харьцуулах жагсаалтад байгаа зарын тоо (frontend store, 4-р алхамд холбоно). */
-  compareCount?: number;
-  /** Уншаагүй мессежтэй харилцааны тоо (5-р алхамд холбоно). */
-  unreadMessages?: number;
-  /** Уншаагүй мэдэгдлийн тоо — `GET /notifications/unread-count` (4-р алхамд холбоно). */
-  unreadNotifications?: number;
 }
 
 interface NavItem {
@@ -58,13 +55,11 @@ const NAV: NavItem[] = [
   { label: 'Мессеж', to: '/chat', isActive: (p) => p.startsWith('/chat'), badge: 'messages' },
 ];
 
-export function Header({
-  variant = 'solid',
-  compareCount = 0,
-  unreadMessages = 0,
-  unreadNotifications = 0,
-}: HeaderProps) {
+export function Header({ variant = 'solid' }: HeaderProps) {
   const { user, loading } = useAuth();
+  const compareCount = useCompareItems().length;
+  const unreadMessages = useUnreadChats();
+  const unreadNotifications = useUnreadNotifications();
   const location = useLocation();
   const { pathname } = location;
   const [params] = useSearchParams();
@@ -264,7 +259,7 @@ function UserMenu({ transparent }: { transparent: boolean }) {
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <Avatar name={user.fullName} url={user.avatarUrl} />
+        <Avatar name={user.fullName} url={user.avatarUrl} size={32} />
         <span
           className={`hidden max-w-[140px] truncate text-sm font-medium md:inline ${
             transparent ? 'text-surface' : 'text-text'
@@ -333,16 +328,5 @@ function MenuLink({
       <span className="text-muted">{icon}</span>
       {children}
     </Link>
-  );
-}
-
-function Avatar({ name, url }: { name: string; url: string | null }) {
-  if (url) {
-    return <img src={url} alt="" className="h-8 w-8 rounded-full object-cover" />;
-  }
-  return (
-    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-[13px] font-semibold text-primary">
-      {name.trim().charAt(0).toUpperCase()}
-    </span>
   );
 }
