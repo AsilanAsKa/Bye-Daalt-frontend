@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/auth/useAuth';
 import { useToast } from '@/components/ui/toast-context';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { Logo } from './Logo';
 
 export type HeaderVariant = 'solid' | 'transparent';
@@ -63,8 +64,9 @@ export function Header({
   unreadMessages = 0,
   unreadNotifications = 0,
 }: HeaderProps) {
-  const { user } = useAuth();
-  const { pathname } = useLocation();
+  const { user, loading } = useAuth();
+  const location = useLocation();
+  const { pathname } = location;
   const [params] = useSearchParams();
   const [mobileOpen, setMobileOpen] = useState(false);
   const transparent = variant === 'transparent';
@@ -116,12 +118,14 @@ export function Header({
           <span className="hidden sm:inline">Зар нийтлэх</span>
         </Link>
 
-        {user ? (
+        {loading ? (
+          <Skeleton className="h-[42px] w-[42px] shrink-0 rounded-full md:w-[130px]" />
+        ) : user ? (
           <UserMenu transparent={transparent} />
         ) : (
           <Link
             to="/login"
-            state={{ from: pathname }}
+            state={{ from: location }}
             className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-3 text-sm font-semibold sm:px-[18px] ${
               transparent
                 ? 'bg-surface text-navy hover:bg-surface-2'

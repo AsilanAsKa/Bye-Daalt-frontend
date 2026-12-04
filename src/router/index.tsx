@@ -1,6 +1,8 @@
 import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { AuthProvider } from '@/auth/AuthContext';
+import { GuestRoute, ProtectedRoute } from '@/auth/ProtectedRoute';
 import RouteErrorPage from '@/pages/RouteErrorPage';
 import type { RouteHandle } from './handle';
 
@@ -22,27 +24,46 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const fullHeight: RouteHandle = { footer: false };
 
 // Route-ууд docs/screen_endpoint_map.md-ийн дагуу.
-// Token шаардлагатай хуудсуудыг 2-р алхамд ProtectedRoute-ээр хамгаална.
+// Token шаардлагатай хуудсууд ProtectedRoute дотор (нэвтрээгүй бол /login руу).
 export const router = createBrowserRouter([
   {
-    element: <AppLayout />,
+    element: (
+      <AuthProvider>
+        <AppLayout />
+      </AuthProvider>
+    ),
     errorElement: <RouteErrorPage />,
     children: [
+      // 🔓 нийтэд нээлттэй
       { path: '/', element: <HomePage />, handle: { header: 'transparent' } satisfies RouteHandle },
       { path: '/search', element: <SearchPage />, handle: fullHeight },
       { path: '/map', element: <MapPage />, handle: fullHeight },
-      { path: '/listings/new', element: <ListingFormPage /> },
       { path: '/listings/:id', element: <ListingDetailPage /> },
-      { path: '/listings/:id/edit', element: <ListingFormPage /> },
+      // Харьцуулалт frontend дээр (localStorage), token шаардахгүй.
       { path: '/compare', element: <ComparePage /> },
-      { path: '/saved', element: <SavedPage /> },
-      { path: '/login', element: <LoginPage /> },
-      { path: '/register', element: <RegisterPage /> },
-      { path: '/dashboard', element: <DashboardPage /> },
-      { path: '/chat', element: <ChatPage />, handle: fullHeight },
-      { path: '/chat/:id', element: <ChatPage />, handle: fullHeight },
-      { path: '/notifications', element: <NotificationsPage /> },
-      { path: '/profile', element: <ProfilePage /> },
+
+      {
+        element: <GuestRoute />,
+        children: [
+          { path: '/login', element: <LoginPage /> },
+          { path: '/register', element: <RegisterPage /> },
+        ],
+      },
+
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: '/listings/new', element: <ListingFormPage /> },
+          { path: '/listings/:id/edit', element: <ListingFormPage /> },
+          { path: '/saved', element: <SavedPage /> },
+          { path: '/dashboard', element: <DashboardPage /> },
+          { path: '/chat', element: <ChatPage />, handle: fullHeight },
+          { path: '/chat/:id', element: <ChatPage />, handle: fullHeight },
+          { path: '/notifications', element: <NotificationsPage /> },
+          { path: '/profile', element: <ProfilePage /> },
+        ],
+      },
+
       { path: '*', element: <NotFoundPage /> },
     ],
   },

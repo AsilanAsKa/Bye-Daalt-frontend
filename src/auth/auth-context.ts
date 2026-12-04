@@ -1,18 +1,16 @@
 import { createContext } from 'react';
-
-/** Header-т хэрэгтэй хэрэглэгчийн хэсэг. 2-р алхамд `src/api/types.ts`-ийн User төрлөөр солигдоно. */
-export interface SessionUser {
-  id: number;
-  fullName: string;
-  email: string;
-  avatarUrl: string | null;
-}
+import type { LoginInput, RegisterInput, User } from '@/api/types';
 
 export interface AuthState {
-  user: SessionUser | null;
-  /** Апп эхлэхэд `GET /users/me` дуусаагүй байгаа эсэх. */
+  /** Нэвтэрсэн хэрэглэгч (`GET /users/me`). */
+  user: User | null;
+  /** Token байгаа ч `GET /users/me` хараахан дуусаагүй (cold start үед ~1 минут болж магадгүй). */
   loading: boolean;
+  login: (input: LoginInput) => Promise<User>;
+  register: (input: RegisterInput) => Promise<User>;
   logout: () => void;
+  /** Профайл засах, avatar солих зэргийн дараа cache-ийг шинэчилнэ. */
+  setUser: (user: User) => void;
 }
 
 export const AuthContext = createContext<AuthState | null>(null);

@@ -1,0 +1,137 @@
+// API алдааг монгол мессеж болгоно.
+// Backend-ийн `message` нь англи, хөгжүүлэгчид зориулсан. Хэрэглэгчид үүнийг шууд харуулахгүй:
+// эхлээд мэдэгдэж буй мессежийг (доорх MESSAGES) орчуулна, олдохгүй бол `error` кодоор ерөнхий мессеж гаргана.
+import { ApiError, type ApiErrorCode } from '@/api/client';
+
+const CODE_MESSAGES: Record<ApiErrorCode, string> = {
+  BAD_REQUEST: 'Хүсэлт буруу байна. Мэдээллээ шалгаад дахин оролдоно уу.',
+  VALIDATION_ERROR: 'Талбаруудыг зөв бөглөнө үү.',
+  UNAUTHORIZED: 'Та дахин нэвтэрнэ үү.',
+  FORBIDDEN: 'Танд энэ үйлдлийг хийх эрх байхгүй.',
+  NOT_FOUND: 'Мэдээлэл олдсонгүй. Устгагдсан эсвэл танд харагдахгүй байж магадгүй.',
+  CONFLICT: 'Төлөв өөрчлөгдсөн байна. Мэдээллийг шинэчиллээ.',
+  PAYLOAD_TOO_LARGE: 'Файл хэт том байна. Нэг зураг 5 MB-аас ихгүй байх ёстой.',
+  SERVICE_UNAVAILABLE: 'Сервер түр ажиллахгүй байна. Түр хүлээгээд дахин оролдоно уу.',
+  INTERNAL_ERROR: 'Серверт алдаа гарлаа. Дараа дахин оролдоно уу.',
+  NETWORK_ERROR: 'Сервертэй холбогдож чадсангүй. Интернэт холболтоо шалгана уу.',
+};
+
+/** Backend-ийн тодорхой мессежүүд → монгол (src/**\/*.service.ts-ээс цуглуулсан). */
+const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
+  // auth / users
+  [/^Invalid email or password$/, 'Имэйл эсвэл нууц үг буруу байна.'],
+  [/^Email is already registered$/, 'Энэ имэйлээр бүртгэл үүссэн байна.'],
+  [/^Current password is incorrect$/, 'Одоогийн нууц үг буруу байна.'],
+  [/^(Invalid or expired token|Missing access token)$/, 'Нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү.'],
+  [/^User not found$/, 'Хэрэглэгч олдсонгүй.'],
+  // listings
+  [/^Listing not found$/, 'Зар олдсонгүй.'],
+  [/^Not your listing$/, 'Энэ зар таных биш байна.'],
+  [/^monthlyRent is required for RENT listings$/, 'Түрээсийн зарт сарын түрээсийн үнэ заавал оруулна.'],
+  [/^salePrice is required for SALE listings$/, 'Худалдах зарт үнэ заавал оруулна.'],
+  [/^minPrice must be <= maxPrice$/, 'Доод үнэ дээд үнээс их байж болохгүй.'],
+  [/^Cannot change status from (\w+) to (\w+)$/, 'Зарын төлөв өөрчлөгдсөн байна. Жагсаалтыг шинэчиллээ.'],
+  [/^(\w+) is only for (\w+) listings$/, 'Энэ төлөв энэ төрлийн зарт тохирохгүй.'],
+  [/^This listing is not active$/, 'Энэ зар идэвхгүй байна.'],
+  // photos
+  [/^No image uploaded$/, 'Зураг сонгоно уу.'],
+  [/^Photo not found$/, 'Зураг олдсонгүй.'],
+  [/^(.+): only JPEG, PNG or WebP allowed$/, (m) => `${m[1]}: зөвхөн JPEG, PNG, WebP зураг оруулна.`],
+  [/^(.+): max size is 5 MB$/, (m) => `${m[1]}: 5 MB-аас том байна.`],
+  [/^A listing can have at most (\d+) photos$/, (m) => `Нэг зарт хамгийн ихдээ ${m[1]} зураг оруулна.`],
+  // rental requests
+  [/^You already have a pending request for this listing$/, 'Та энэ зарт хүсэлт илгээсэн байна.'],
+  [/^This listing is not accepting requests$/, 'Энэ зар одоо хүсэлт хүлээж авахгүй байна.'],
+  [/^Rental requests are only for RENT listings$/, 'Түрээсийн хүсэлтийг зөвхөн түрээсийн зарт илгээнэ.'],
+  [/^You cannot request your own listing$/, 'Өөрийн зарт хүсэлт илгээх боломжгүй.'],
+  [/^Minimum rental period is (\d+) months$/, (m) => `Хамгийн багадаа ${m[1]} сар түрээслэнэ.`],
+  [/^startDate cannot be in the past$/, 'Эхлэх огноо өнгөрсөн байж болохгүй.'],
+  [/^Rental request not found$/, 'Хүсэлт олдсонгүй.'],
+  [/^Only PENDING requests can be cancelled$/, 'Зөвхөн хүлээгдэж буй хүсэлтийг цуцална.'],
+  [/^Request (was already answered|is already \w+)$/, 'Энэ хүсэлтэд аль хэдийн хариу өгсөн байна.'],
+  [/^Only the listing owner can respond$/, 'Зөвхөн зарын эзэмшигч хариу өгнө.'],
+  // reviews
+  [/^You already reviewed this rental$/, 'Та энэ түрээсэд үнэлгээ өгсөн байна.'],
+  [/^You can only review an approved rental$/, 'Зөвхөн зөвшөөрөгдсөн түрээсэд үнэлгээ өгнө.'],
+  [/^You can only edit your own review$/, 'Зөвхөн өөрийн үнэлгээг засна.'],
+  [/^Review not found$/, 'Үнэлгээ олдсонгүй.'],
+  // chat / other
+  [/^You cannot message yourself$/, 'Өөрийн зарын эзэмшигчид мессеж бичих боломжгүй.'],
+  [/^Conversation not found$/, 'Чат олдсонгүй.'],
+  [/^Saved search not found$/, 'Хадгалсан хайлт олдсонгүй.'],
+  [/^Notification not found$/, 'Мэдэгдэл олдсонгүй.'],
+];
+
+function translateMessage(message: string): string | null {
+  for (const [re, out] of MESSAGES) {
+    const m = message.match(re);
+    if (m) return typeof out === 'string' ? out : out(m);
+  }
+  return null;
+}
+
+/**
+ * Хэрэглэгчид харуулах монгол мессеж.
+ * `overrides`-оор тухайн дэлгэцэд тохирсон текст өгч болно, жишээ нь `{ NOT_FOUND: 'Зар олдсонгүй' }`.
+ */
+export function errorMessage(
+  err: unknown,
+  overrides: Partial<Record<ApiErrorCode, string>> = {},
+): string {
+  if (err instanceof ApiError) {
+    return (
+      overrides[err.code] ??
+      translateMessage(err.message) ??
+      CODE_MESSAGES[err.code] ??
+      CODE_MESSAGES.INTERNAL_ERROR
+    );
+  }
+  return 'Алдаа гарлаа. Дахин оролдоно уу.';
+}
+
+export function isApiError(err: unknown, code?: ApiErrorCode): err is ApiError {
+  return err instanceof ApiError && (!code || err.code === code);
+}
+
+// ------------------------------------------------------------------ validation
+
+/** class-validator-ийн англи мессеж → монгол (талбарын нэрийг хасна). */
+const VALIDATION: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
+  [/should not be empty$/, 'Заавал бөглөнө.'],
+  [/must be a string$/, 'Заавал бөглөнө.'],
+  [/must be an email$/, 'Имэйл хаяг буруу байна.'],
+  [/^phone must be 8–15 digits$/, 'Утасны дугаар 8–15 цифр байна.'],
+  [/must be longer than or equal to (\d+) characters$/, (m) => `Хамгийн багадаа ${m[1]} тэмдэгт.`],
+  [/must be shorter than or equal to (\d+) characters$/, (m) => `Хамгийн ихдээ ${m[1]} тэмдэгт.`],
+  [/must not be less than (-?[\d.]+)$/, (m) => `${m[1]}-аас багагүй байна.`],
+  [/must not be greater than (-?[\d.]+)$/, (m) => `${m[1]}-аас ихгүй байна.`],
+  [/must be a positive number$/, 'Эерэг тоо оруулна уу.'],
+  [/must be an integer number$/, 'Бүхэл тоо оруулна уу.'],
+  [/must be a number/, 'Тоо оруулна уу.'],
+  [/must be a valid ISO 8601 date string$/, 'Огноо буруу байна (YYYY-MM-DD).'],
+  [/must be one of the following values/, 'Сонголтоос сонгоно уу.'],
+  [/must be a boolean value$/, 'Тийм / үгүй утга байна.'],
+  [/must be an array$/, 'Жагсаалт байна.'],
+  [/should not exist$/, 'Энэ талбарыг илгээх боломжгүй.'],
+];
+
+export function translateValidation(message: string): string {
+  for (const [re, out] of VALIDATION) {
+    const m = message.match(re);
+    if (m) return typeof out === 'string' ? out : out(m);
+  }
+  return translateMessage(message) ?? 'Утга буруу байна.';
+}
+
+/**
+ * `VALIDATION_ERROR`-ийн `errors[]`-ийг `{ [field]: монгол мессеж }` болгоно (талбар бүрийн эхний алдаа).
+ * Бусад алдаанд хоосон объект.
+ */
+export function fieldErrors(err: unknown): Record<string, string> {
+  if (!(err instanceof ApiError) || !err.body.errors) return {};
+  const out: Record<string, string> = {};
+  for (const { field, message } of err.body.errors) {
+    if (!out[field]) out[field] = translateValidation(message);
+  }
+  return out;
+}
