@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { AuthProvider } from '@/auth/AuthContext';
+import { RealtimeProvider } from '@/realtime/RealtimeProvider';
 import { GuestRoute, ProtectedRoute } from '@/auth/ProtectedRoute';
 import RouteErrorPage from '@/pages/RouteErrorPage';
 import type { RouteHandle } from './handle';
@@ -30,7 +31,9 @@ export const router = createBrowserRouter([
   {
     element: (
       <AuthProvider>
-        <AppLayout />
+        <RealtimeProvider>
+          <AppLayout />
+        </RealtimeProvider>
       </AuthProvider>
     ),
     errorElement: <RouteErrorPage />,

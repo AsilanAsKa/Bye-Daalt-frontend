@@ -281,7 +281,8 @@ function PriceCard({ listing }: { listing: ListingDetail }) {
   const navigate = useNavigate();
   const location = useLocation();
   const toast = useToast();
-  const [requestOpen, setRequestOpen] = useState(false);
+  // Чатын «Түрээсийн хүсэлт илгээх» товч `state.openRequest`-тэй ирнэ.
+  const [requestOpen, setRequestOpen] = useState(() => !!user && !!(location.state as { openRequest?: boolean } | null)?.openRequest);
   const rent = listing.listingType === 'RENT';
   const price = listingPrice(listing);
   const canRequest = rent && listing.status === 'ACTIVE';

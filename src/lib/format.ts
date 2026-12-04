@@ -103,3 +103,34 @@ export function formatRelative(value: string | Date | null | undefined, now = ne
   if (days < 30) return `${weeks} долоо хоногийн өмнө`;
   return formatDate(d);
 }
+
+const WEEKDAYS = ['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'];
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const dayStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+const daysAgo = (d: Date, now: Date) => Math.round((dayStart(now) - dayStart(d)) / 86_400_000);
+
+/** `HH:mm` (локал цаг). */
+export function formatTime(value: string | Date): string {
+  const d = typeof value === 'string' ? new Date(value) : value;
+  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+/** Чатын жагсаалт: өнөөдөр «14:20», «Өчигдөр», 7 хоногт «Даваа», түүнээс өмнө «11.20». */
+export function formatChatTime(value: string | Date | null | undefined, now = new Date()): string {
+  if (!value) return '';
+  const d = typeof value === 'string' ? new Date(value) : value;
+  const ago = daysAgo(d, now);
+  if (ago <= 0) return formatTime(d);
+  if (ago === 1) return 'Өчигдөр';
+  if (ago < 7) return WEEKDAYS[d.getDay()];
+  return d.getFullYear() === now.getFullYear() ? `${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}` : formatDate(d);
+}
+
+/** Мессежийн өдөр тусгаарлагч: «Өнөөдөр», «Өчигдөр», «2026-11-20». */
+export function formatDayLabel(value: string | Date, now = new Date()): string {
+  const d = typeof value === 'string' ? new Date(value) : value;
+  const ago = daysAgo(d, now);
+  if (ago <= 0) return 'Өнөөдөр';
+  if (ago === 1) return 'Өчигдөр';
+  return formatDate(d);
+}
