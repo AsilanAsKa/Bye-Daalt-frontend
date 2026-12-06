@@ -303,6 +303,8 @@ export interface SearchFilters {
 export interface ListingQuery extends SearchFilters {
   /** Гарчиг, хаяг, тайлбараас хайх (≤ 100 тэмдэгт). */
   q?: string;
+  /** Тухайн эзэмшигчийн идэвхтэй зарууд (нийтийн профайл). */
+  ownerId?: number;
   minArea?: number;
   maxArea?: number;
   sort?: ListingSort;
@@ -505,4 +507,51 @@ export interface SocketEvents {
   'message:new': (payload: { conversationId: number; message: Message }) => void;
   'conversation:read': (payload: { conversationId: number; userId: number; readAt: string }) => void;
   'notification:new': (notification: Notification) => void;
+}
+
+// ------------------------------------------------------------------ admin (ФШ-18)
+
+/** `GET /admin/stats` */
+export interface AdminStats {
+  users: number;
+  blockedUsers: number;
+  listings: Record<ListingStatus, number>;
+  reviews: number;
+  hiddenReviews: number;
+}
+
+/** `GET /admin/users` мөр. */
+export interface AdminUser {
+  id: number;
+  email: string;
+  phone: string | null;
+  fullName: string;
+  avatarUrl: string | null;
+  role: UserRole;
+  createdAt: string;
+  /** Админ хаасан бол огноо. */
+  blockedAt: string | null;
+  listingsCount: number;
+}
+
+/** `GET /admin/reviews` мөр. */
+export interface AdminReview extends Review {
+  author: UserBrief;
+  targetUser: UserBrief;
+  /** Админ нуусан бол огноо — профайл, дундаж үнэлгээнд орохгүй. */
+  hiddenAt: string | null;
+}
+
+/** `GET /admin/listings` мөр (бүх төлөв). */
+export interface AdminListing {
+  id: number;
+  title: string;
+  status: ListingStatus;
+  listingType: ListingType;
+  monthlyRent: number | null;
+  salePrice: number | null;
+  createdAt: string;
+  viewCount: number;
+  coverUrl: string | null;
+  owner: UserBrief & { blockedAt: string | null };
 }

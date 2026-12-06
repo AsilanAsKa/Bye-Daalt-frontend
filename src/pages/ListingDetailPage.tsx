@@ -47,7 +47,7 @@ import { useFavoriteToggle } from '@/hooks/useFavorite';
 import { useListingActions } from '@/hooks/useListingActions';
 import { amenityIcon } from '@/lib/amenityIcons';
 import { errorMessage, isApiError } from '@/lib/errors';
-import { formatArea, formatDate, formatNumber, formatPrice, formatPricePerSqm, listingPrice } from '@/lib/format';
+import { formatArea, formatDate, formatNumber, formatPrice, formatPricePerSqm, listingPrice, sqmUnit } from '@/lib/format';
 import { listingStatusLabel, listingStatusTone, listingTypeLabel, listingTypeTone, propertyTypeLabel } from '@/lib/labels';
 import { statusActions } from '@/lib/listingStatus';
 import { toSearchString } from '@/lib/searchParams';
@@ -241,7 +241,7 @@ function PriceInsight({ listing }: { listing: ListingDetail }) {
         </p>
         <p className="mt-0.5 text-[13px] text-text-2">
           {avg !== null
-            ? `${listing.district.name} дүүргийн ${rent ? 'түрээсийн' : 'худалдах'} «${propertyTypeLabel[listing.propertyType]}» зарын дундаж ${formatNumber(avg)} ₮/м². `
+            ? `${listing.district.name} дүүргийн ${rent ? 'түрээсийн' : 'худалдах'} «${propertyTypeLabel[listing.propertyType]}» зарын дундаж ${formatNumber(avg)} ${sqmUnit(listing.listingType)}. `
             : ''}
           Нэгж үнэ = {rent ? 'сарын түрээс' : 'үнэ'} ÷ талбай.
         </p>
@@ -433,9 +433,13 @@ function OwnerCard({ listing }: { listing: ListingDetail }) {
   return (
     <div className="flex flex-col gap-3.5 rounded-lg border border-border bg-surface p-6">
       <div className="flex items-center gap-3.5">
-        <Avatar name={owner.fullName} url={owner.avatarUrl} size={52} />
+        <Link to={`/users/${owner.id}`} className="shrink-0" aria-hidden tabIndex={-1}>
+          <Avatar name={owner.fullName} url={owner.avatarUrl} size={52} />
+        </Link>
         <div className="min-w-0">
-          <p className="truncate text-[17px] font-bold text-text">{owner.fullName}</p>
+          <Link to={`/users/${owner.id}`} className="block truncate text-[17px] font-bold text-text hover:text-primary hover:underline">
+            {owner.fullName}
+          </Link>
           <p className="flex items-center gap-1.5 text-[13px] text-muted">
             {profile?.rating.average !== null && profile?.rating.average !== undefined && (
               <>

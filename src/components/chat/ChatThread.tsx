@@ -112,9 +112,13 @@ function ThreadHeader({ conversation: c }: { conversation: Conversation }) {
       <Link to="/chat" aria-label="Буцах" className="-ml-1 rounded-sm p-1.5 text-text-2 hover:bg-surface-2 lg:hidden">
         <ArrowLeft size={20} />
       </Link>
-      <Avatar name={c.otherUser.fullName} url={c.otherUser.avatarUrl} size={42} />
+      <Link to={`/users/${c.otherUser.id}`} className="shrink-0" aria-hidden tabIndex={-1}>
+        <Avatar name={c.otherUser.fullName} url={c.otherUser.avatarUrl} size={42} />
+      </Link>
       <div className="min-w-0">
-        <p className="truncate text-base font-semibold text-text">{c.otherUser.fullName}</p>
+        <Link to={`/users/${c.otherUser.id}`} className="block truncate text-base font-semibold text-text hover:text-primary hover:underline">
+          {c.otherUser.fullName}
+        </Link>
         <p className="truncate text-xs text-muted">
           {c.myRole === 'CLIENT' ? 'Зар эзэмшигч' : 'Сонирхогч'}
           <span className="xl:hidden"> · {c.listing.title}</span>

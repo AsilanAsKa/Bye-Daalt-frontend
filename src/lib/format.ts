@@ -54,10 +54,17 @@ export function pricePerSqm(l: Priced & { areaM2: number; pricePerSqm?: number |
   return price / l.areaM2;
 }
 
-/** `43 750 ₮/м²`. */
+/** `43 750 ₮/м²/сар` (түрээс), `3 200 000 ₮/м²` (худалдах). */
 export function formatPricePerSqm(l: Priced & { areaM2: number; pricePerSqm?: number | null }): string {
   const v = pricePerSqm(l);
-  return v === null ? '—' : `${formatNumber(v)}${NBSP}₮/м²`;
+  if (v === null) return '—';
+  // Түрээсийн үнэ сараар тул нэгж нь ₮/м²/сар.
+  return `${formatNumber(v)}${NBSP}${sqmUnit(l.listingType)}`;
+}
+
+/** Нэгж талбайн үнийн нэгж: түрээс сараар тул `₮/м²/сар`, худалдах бол `₮/м²`. */
+export function sqmUnit(listingType: ListingType): string {
+  return listingType === 'RENT' ? '₮/м²/сар' : '₮/м²';
 }
 
 /** Дотоод (локал) цагаар `YYYY-MM-DD`. ISO string, Date хоёуланг авна. */

@@ -3,7 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { AuthProvider } from '@/auth/AuthContext';
 import { RealtimeProvider } from '@/realtime/RealtimeProvider';
-import { GuestRoute, ProtectedRoute } from '@/auth/ProtectedRoute';
+import { AdminRoute, GuestRoute, ProtectedRoute } from '@/auth/ProtectedRoute';
 import RouteErrorPage from '@/pages/RouteErrorPage';
 import type { RouteHandle } from './handle';
 
@@ -20,6 +20,8 @@ const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
 const ChatPage = lazy(() => import('@/pages/ChatPage'));
 const NotificationsPage = lazy(() => import('@/pages/NotificationsPage'));
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
+const UserProfilePage = lazy(() => import('@/pages/UserProfilePage'));
+const AdminPage = lazy(() => import('@/pages/AdminPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 const fullHeight: RouteHandle = { footer: false };
@@ -45,6 +47,8 @@ export const router = createBrowserRouter([
       { path: '/listings/:id', element: <ListingDetailPage /> },
       // Харьцуулалт frontend дээр (localStorage), token шаардахгүй.
       { path: '/compare', element: <ComparePage /> },
+      // Нийтийн профайл (UC-11/12).
+      { path: '/users/:id', element: <UserProfilePage /> },
 
       {
         element: <GuestRoute />,
@@ -66,6 +70,11 @@ export const router = createBrowserRouter([
           { path: '/notifications', element: <NotificationsPage /> },
           { path: '/profile', element: <ProfilePage /> },
         ],
+      },
+
+      {
+        element: <AdminRoute />,
+        children: [{ path: '/admin', element: <AdminPage /> }],
       },
 
       { path: '*', element: <NotFoundPage /> },

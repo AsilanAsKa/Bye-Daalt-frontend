@@ -24,6 +24,8 @@ const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/^Current password is incorrect$/, 'Одоогийн нууц үг буруу байна.'],
   [/^(Invalid or expired token|Missing access token)$/, 'Нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү.'],
   [/^User not found$/, 'Хэрэглэгч олдсонгүй.'],
+  [/^Account is blocked$/, 'Таны бүртгэлийг админ хаасан байна.'],
+  [/^Administrators cannot be blocked$/, 'Админ хэрэглэгчийг хаах боломжгүй.'],
   // зураг (Cloudinary)
   [/^Image upload is not configured$/, 'Зураг хадгалах үйлчилгээ серверт тохируулагдаагүй байна.'],
   [/^Image upload failed$/, 'Зураг хуулахад алдаа гарлаа. Дахин оролдоно уу.'],
@@ -40,7 +42,7 @@ const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   // photos
   [/^No image uploaded$/, 'Зураг сонгоно уу.'],
   [/^Photo not found$/, 'Зураг олдсонгүй.'],
-  [/^(.+): only JPEG, PNG or WebP allowed$/, (m) => `${m[1]}: зөвхөн JPEG, PNG, WebP зураг оруулна.`],
+  [/^(.+): only JPEG(, PNG or WebP| or PNG) allowed$/, (m) => `${m[1]}: зөвхөн JPEG, PNG зураг оруулна.`],
   [/^(.+): max size is 5 MB$/, (m) => `${m[1]}: 5 MB-аас том байна.`],
   [/^A listing can have at most (\d+) photos$/, (m) => `Нэг зарт хамгийн ихдээ ${m[1]} зураг оруулна.`],
   // rental requests
@@ -105,6 +107,7 @@ const VALIDATION: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/must be a string$/, 'Заавал бөглөнө.'],
   [/must be an email$/, 'Имэйл хаяг буруу байна.'],
   [/^phone must be 8–15 digits$/, 'Утасны дугаар 8–15 цифр байна.'],
+  [/^password must contain both letters and digits$/, 'Нууц үг үсэг, тоо хоёуланг агуулна.'],
   [/must be longer than or equal to (\d+) characters$/, (m) => `Хамгийн багадаа ${m[1]} тэмдэгт.`],
   [/must be shorter than or equal to (\d+) characters$/, (m) => `Хамгийн ихдээ ${m[1]} тэмдэгт.`],
   [/must not be less than (-?[\d.]+)$/, (m) => `${m[1]}-аас багагүй байна.`],

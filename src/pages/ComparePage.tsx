@@ -13,7 +13,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { COMPARE_MAX, COMPARE_MIN, compareStore, useCompareItems, type CompareItem as CompareEntry } from '@/lib/compareStore';
 import { errorMessage, isApiError } from '@/lib/errors';
-import { formatArea, formatNumber, formatPrice, listingPrice } from '@/lib/format';
+import { formatArea, formatNumber, formatPrice, listingPrice, sqmUnit } from '@/lib/format';
 import { toSearchString } from '@/lib/searchParams';
 
 /**
@@ -40,6 +40,7 @@ export default function ComparePage() {
   const summary = result.data?.summary;
   const listingType = items[0]?.listingType ?? 'RENT';
   const rent = listingType === 'RENT';
+  const unit = sqmUnit(listingType);
 
   const avg = summary?.avgPricePerSqm ?? null;
   const bestPpsqmId = summary?.best.pricePerSqm ?? null;
@@ -100,7 +101,7 @@ export default function ComparePage() {
       <section className="mt-8 grid grid-cols-1 gap-6 rounded-lg border border-border bg-surface p-7 md:grid-cols-[260px_1fr]">
         <div>
           <p className="text-sm text-muted">Дундаж нэгж үнэ</p>
-          <p className="mt-1 text-[32px] font-bold tracking-display text-text">{avg !== null ? `${formatNumber(avg)} ₮/м²` : '—'}</p>
+          <p className="mt-1 text-[32px] font-bold tracking-display text-text">{avg !== null ? `${formatNumber(avg)} ${unit}` : '—'}</p>
           <p className="text-xs text-subtle">{rent ? 'сарын түрээс' : 'үнэ'} ÷ талбай</p>
         </div>
         <ul className="flex flex-col justify-center gap-3">
@@ -114,7 +115,7 @@ export default function ComparePage() {
                     <span className="h-2 overflow-hidden rounded-full bg-surface-2">
                       <span className={`block h-full rounded-full ${isBest ? 'bg-success' : 'bg-primary'}`} style={{ width: v && max ? `${(v / max) * 100}%` : 0 }} />
                     </span>
-                    <span className={`w-[120px] text-right font-semibold ${isBest ? 'text-success' : 'text-text'}`}>{v !== null ? `${formatNumber(v)} ₮/м²` : '—'}</span>
+                    <span className={`w-[120px] text-right font-semibold ${isBest ? 'text-success' : 'text-text'}`}>{v !== null ? `${formatNumber(v)} ${unit}` : '—'}</span>
                   </li>
                 );
               })
@@ -327,10 +328,10 @@ function buildRows(listings: CompareItem[], rent: boolean, summary: CompareResul
         '—'
       ) : highlightPpsqm && l.id === best?.pricePerSqm ? (
         <span className="flex flex-wrap items-center gap-2 font-semibold text-success">
-          {formatNumber(l.pricePerSqm)} ₮/м² <Badge tone="green">Хамгийн ашигтай</Badge>
+          {formatNumber(l.pricePerSqm)} {sqmUnit(l.listingType)} <Badge tone="green">Хамгийн ашигтай</Badge>
         </span>
       ) : (
-        <span className="font-semibold">{formatNumber(l.pricePerSqm)} ₮/м²</span>
+        <span className="font-semibold">{formatNumber(l.pricePerSqm)} {sqmUnit(l.listingType)}</span>
       ),
     ),
   });

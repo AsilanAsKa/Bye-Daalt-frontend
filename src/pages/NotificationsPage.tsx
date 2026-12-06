@@ -1,9 +1,10 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { ArrowRight, BellOff, CalendarDays, Check, CheckCheck, MessageCircle, Star, X, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BellOff, CheckCheck } from 'lucide-react';
 import { getNotifications } from '@/api/notifications';
 import { qk } from '@/api/queryKeys';
-import type { Notification, NotificationType } from '@/api/types';
+import type { Notification } from '@/api/types';
+import { linkOf, typeStyle } from '@/components/notifications/notificationMeta';
 import { useNotificationActions } from '@/components/notifications/useNotificationActions';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -16,31 +17,6 @@ import { formatRelative } from '@/lib/format';
 
 const PAGE_SIZE = 20;
 type Filter = 'all' | 'unread';
-
-const TYPE_STYLE: Record<NotificationType, { icon: LucideIcon; tone: string }> = {
-  NEW_RENTAL_REQUEST: { icon: CalendarDays, tone: 'bg-primary-100 text-primary' },
-  NEW_MESSAGE: { icon: MessageCircle, tone: 'bg-primary-100 text-primary' },
-  RENTAL_REQUEST_APPROVED: { icon: Check, tone: 'bg-success-50 text-success' },
-  RENTAL_REQUEST_REJECTED: { icon: X, tone: 'bg-danger-50 text-danger' },
-  NEW_REVIEW: { icon: Star, tone: 'bg-warning-50 text-star' },
-};
-
-/** `data.requestId` → хүсэлт рүү, `data.conversationId` → чат руу (`screen_endpoint_map.md`). */
-function linkOf(n: Notification): { to: string; label: string } | null {
-  const d = n.data ?? {};
-  switch (n.type) {
-    case 'NEW_RENTAL_REQUEST':
-      return d.requestId ? { to: '/dashboard?tab=received', label: 'Хүсэлтийг харах' } : null;
-    case 'RENTAL_REQUEST_APPROVED':
-      return d.requestId ? { to: '/dashboard?tab=sent&status=APPROVED', label: 'Үнэлгээ үлдээх' } : null;
-    case 'RENTAL_REQUEST_REJECTED':
-      return d.requestId ? { to: '/dashboard?tab=sent&status=REJECTED', label: 'Хүсэлтийг харах' } : null;
-    case 'NEW_MESSAGE':
-      return d.conversationId ? { to: `/chat/${d.conversationId}`, label: 'Хариулах' } : null;
-    case 'NEW_REVIEW':
-      return { to: '/profile', label: 'Үнэлгээгээ харах' };
-  }
-}
 
 /** 12 Мэдэгдэл — `GET /notifications`, шинэ нь socket `notification:new`-оор ирнэ (RealtimeProvider). */
 export default function NotificationsPage() {
@@ -130,7 +106,7 @@ export default function NotificationsPage() {
 }
 
 function NotificationRow({ notification: n, onOpen, onMarkRead }: { notification: Notification; onOpen: () => void; onMarkRead: () => void }) {
-  const style = TYPE_STYLE[n.type] ?? TYPE_STYLE.NEW_MESSAGE;
+  const style = typeStyle(n);
   const Icon = style.icon;
   const link = linkOf(n);
   const unread = !n.readAt;

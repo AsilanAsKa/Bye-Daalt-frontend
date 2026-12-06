@@ -22,3 +22,14 @@ export function GuestRoute() {
   if (user) return <Navigate to={redirectTarget(location.state)} replace />;
   return <Outlet />;
 }
+
+/** Зөвхөн ADMIN эрхтэй хуудас (ФШ-18). Бусад хэрэглэгчийг нүүр хуудас руу буцаана. */
+export function AdminRoute() {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) return <PageLoader text="Хэрэглэгчийн мэдээллийг ачаалж байна…" />;
+  if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
+  if (user.role !== 'ADMIN') return <Navigate to="/" replace />;
+  return <Outlet />;
+}

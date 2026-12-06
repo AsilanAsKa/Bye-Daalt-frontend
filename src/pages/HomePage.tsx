@@ -215,7 +215,7 @@ function DistrictSection() {
     <section className="flex flex-col gap-6">
       <div>
         <h2 className="text-2xl font-bold tracking-display text-text">Дүүргээр хайх</h2>
-        <p className="mt-1 text-sm text-muted">Дүүрэг бүрийн дундаж ₮/м² (түрээс)</p>
+        <p className="mt-1 text-sm text-muted">Дүүрэг бүрийн дундаж ₮/м²/сар (түрээс)</p>
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {featured.map((f) => (
@@ -257,7 +257,7 @@ function DistrictCard({
         <p className="text-xl font-bold text-surface">{district.name}</p>
         <p className="text-[13px] text-border">
           {loading ? '…' : `${formatNumber(stats?.activeListings ?? 0)} зар`}
-          {avg !== null && ` · ${formatNumber(avg)} ₮/м²`}
+          {avg !== null && ` · ${formatNumber(avg)} ₮/м²/сар`}
         </p>
       </div>
     </Link>

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  Bell,
   ChevronDown,
   LayoutDashboard,
   LogIn,
@@ -9,6 +8,7 @@ import {
   Menu,
   Plus,
   Send,
+  ShieldCheck,
   User as UserIcon,
   X,
 } from 'lucide-react';
@@ -18,6 +18,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Avatar } from '@/components/ui/Avatar';
 import { useCompareItems } from '@/lib/compareStore';
 import { useUnreadChats, useUnreadNotifications } from '@/hooks/useBadges';
+import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { Logo } from './Logo';
 
 export type HeaderVariant = 'solid' | 'transparent';
@@ -193,25 +194,6 @@ function CountBadge({ count, tone }: { count: number; tone: 'primary' | 'accent'
   );
 }
 
-function NotificationBell({ count, transparent }: { count: number; transparent: boolean }) {
-  return (
-    <Link
-      to="/notifications"
-      className={`relative flex shrink-0 rounded-full border p-[9px] ${
-        transparent
-          ? 'border-surface/30 text-surface hover:bg-surface/10'
-          : 'border-border text-text-2 hover:bg-surface-2'
-      }`}
-      aria-label={count > 0 ? `Мэдэгдэл, ${count} уншаагүй` : 'Мэдэгдэл'}
-    >
-      <Bell size={20} />
-      {count > 0 && (
-        <span className="absolute left-6 top-1.5 h-[9px] w-[9px] rounded-full border-2 border-surface bg-accent" />
-      )}
-    </Link>
-  );
-}
-
 function UserMenu({ transparent }: { transparent: boolean }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -291,6 +273,11 @@ function UserMenu({ transparent }: { transparent: boolean }) {
           <MenuLink to="/dashboard?tab=sent" icon={<Send size={16} />} onClick={() => setOpen(false)}>
             Илгээсэн хүсэлт
           </MenuLink>
+          {user.role === 'ADMIN' && (
+            <MenuLink to="/admin" icon={<ShieldCheck size={16} />} onClick={() => setOpen(false)}>
+              Админ удирдлага
+            </MenuLink>
+          )}
           <div className="my-1.5 border-t border-border" />
           <button
             type="button"

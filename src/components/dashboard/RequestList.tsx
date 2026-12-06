@@ -82,7 +82,9 @@ function RequestRow({ side, request: r, busy, conversationId, onApprove, onRejec
             <div className="flex min-w-0 items-center gap-3">
               <Avatar name={r.renter.fullName} url={r.renter.avatarUrl} size={40} />
               <div className="min-w-0">
-                <p className="truncate text-[15px] font-semibold text-text">{r.renter.fullName}</p>
+                <Link to={`/users/${r.renter.id}`} className="block truncate text-[15px] font-semibold text-text hover:text-primary hover:underline">
+                  {r.renter.fullName}
+                </Link>
                 <p className="text-xs text-subtle">
                   {formatRelative(r.createdAt)}
                   {r.renter.phone && ` · ${r.renter.phone}`}

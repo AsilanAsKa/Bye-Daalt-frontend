@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Field';
 import { useToast } from '@/components/ui/toast-context';
+import { passwordError } from '@/lib/password';
 import { errorMessage, fieldErrors, isApiError } from '@/lib/errors';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,7 +41,8 @@ export default function RegisterPage() {
     else if (name.length > 100) e.fullName = 'Хамгийн ихдээ 100 тэмдэгт.';
     if (!EMAIL_RE.test(form.email.trim())) e.email = 'Имэйл хаяг буруу байна';
     if (form.phone && !PHONE_RE.test(form.phone.trim())) e.phone = 'Утасны дугаар 8–15 цифр байна.';
-    if (form.password.length < 8 || form.password.length > 72) e.password = 'Нууц үг 8–72 тэмдэгт байна.';
+    const pwError = passwordError(form.password);
+    if (pwError) e.password = pwError;
     return e;
   };
 

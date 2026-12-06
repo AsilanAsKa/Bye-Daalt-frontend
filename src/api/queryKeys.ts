@@ -31,6 +31,8 @@ export const qk = {
   conversations: ['conversations'] as const,
   conversation: (id: number) => ['conversations', id] as const,
 
+  admin: ['admin'] as const,
+
   notifications: ['notifications'] as const,
   unreadCount: ['notifications', 'unread-count'] as const,
 };

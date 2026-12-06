@@ -56,7 +56,7 @@ export const deleteListing = (id: number) =>
 
 /**
  * `POST /listings/:id/photos` — multipart, талбарын нэр `files`.
- * JPEG/PNG/WebP, ≤ 5 MB, нийт ≤ 20. Эхний upload нь нүүр зураг. Бүх зургийн жагсаалтыг буцаана.
+ * JPEG/PNG, ≤ 5 MB, нийт 1–10. Эхний upload нь нүүр зураг. Бүх зургийн жагсаалтыг буцаана.
  */
 export const uploadListingPhotos = (listingId: number, files: File[]) => {
   const fd = new FormData();

@@ -1,22 +1,22 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { KeyRound, MessageSquareText, Upload } from 'lucide-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { KeyRound, Upload } from 'lucide-react';
 import { qk } from '@/api/queryKeys';
 import type { UpdateProfileInput, User } from '@/api/types';
-import { changePassword, getMyStats, getUserReviews, updateMe, uploadAvatar } from '@/api/users';
+import { changePassword, getMyStats, updateMe, uploadAvatar } from '@/api/users';
 import { useAuth } from '@/auth/useAuth';
 import { SideNav } from '@/components/dashboard/SideNav';
 import { ACCEPT, MAX_BYTES } from '@/components/listing-form/photoFiles';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
-import { EmptyState } from '@/components/ui/EmptyState';
 import { Input, Textarea } from '@/components/ui/Field';
-import { Pagination } from '@/components/ui/Pagination';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Stars } from '@/components/ui/Stars';
 import { useToast } from '@/components/ui/toast-context';
 import { errorMessage, fieldErrors } from '@/lib/errors';
-import { formatNumber, formatRelative } from '@/lib/format';
+import { formatNumber } from '@/lib/format';
+import { passwordError } from '@/lib/password';
+import { ReviewsCard } from '@/components/profile/ReviewsCard';
 
 const PHONE_RE = /^\+?[0-9]{8,15}$/;
 
@@ -43,7 +43,7 @@ export default function ProfilePage() {
             <PersonalForm key={user.updatedAt} user={user} />
             <PasswordForm />
           </div>
-          <ReviewsCard userId={user.id} />
+          <ReviewsCard userId={user.id} title="Надад өгсөн үнэлгээ" />
         </div>
       </div>
     </div>
@@ -209,7 +209,8 @@ function PasswordForm() {
     e.preventDefault();
     const er: Record<string, string> = {};
     if (!form.currentPassword) er.currentPassword = 'Одоогийн нууц үгээ оруулна уу.';
-    if (form.newPassword.length < 8 || form.newPassword.length > 72) er.newPassword = 'Шинэ нууц үг 8–72 тэмдэгт байна.';
+    const pwError = passwordError(form.newPassword);
+    if (pwError) er.newPassword = pwError;
     else if (form.newPassword === form.currentPassword) er.newPassword = 'Шинэ нууц үг өмнөхөөсөө өөр байх ёстой.';
     setErrors(er);
     if (Object.keys(er).length) return;
@@ -247,44 +248,3 @@ function PasswordForm() {
 
 // ------------------------------------------------------------------ авсан үнэлгээ
 
-function ReviewsCard({ userId }: { userId: number }) {
-  const [page, setPage] = useState(1);
-  const { data, isPending } = useQuery({
-    queryKey: [...qk.userReviews(userId), page],
-    queryFn: () => getUserReviews(userId, page, 5),
-    placeholderData: keepPreviousData,
-  });
-
-  return (
-    <section id="reviews" className="rounded-xl border border-border bg-surface p-6">
-      <h2 className="text-lg font-bold text-text">Надад өгсөн үнэлгээ</h2>
-      {isPending ? (
-        <div className="mt-4 flex flex-col gap-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
-        </div>
-      ) : !data || data.items.length === 0 ? (
-        <EmptyState icon={MessageSquareText} title="Үнэлгээ алга" description="Түрээс зөвшөөрөгдсөний дараа хоёр тал бие биенээ үнэлнэ." />
-      ) : (
-        <>
-          <ul className="mt-2 divide-y divide-border">
-            {data.items.map((r) => (
-              <li key={r.id} className="flex gap-3 py-4">
-                <Avatar name={r.author.fullName} url={r.author.avatarUrl} size={36} />
-                <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-x-2 text-sm">
-                    <span className="font-semibold text-text">{r.author.fullName}</span>
-                    <Stars value={r.rating} size={13} />
-                    <span className="text-xs text-subtle">{formatRelative(r.createdAt)}</span>
-                  </p>
-                  {r.comment && <p className="mt-1 break-words text-sm text-text-2">{r.comment}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
-          {data.meta.totalPages > 1 && <Pagination className="mt-4" page={page} totalPages={data.meta.totalPages} onChange={setPage} />}
-        </>
-      )}
-    </section>
-  );
-}
