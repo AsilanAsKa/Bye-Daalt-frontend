@@ -3,7 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { AuthProvider } from '@/auth/AuthContext';
 import { RealtimeProvider } from '@/realtime/RealtimeProvider';
-import { AdminRoute, GuestRoute, ProtectedRoute } from '@/auth/ProtectedRoute';
+import { AdminRoute, GuestRoute, PendingRoute, ProtectedRoute } from '@/auth/ProtectedRoute';
 import RouteErrorPage from '@/pages/RouteErrorPage';
 import type { RouteHandle } from './handle';
 
@@ -21,6 +21,7 @@ const ChatPage = lazy(() => import('@/pages/ChatPage'));
 const NotificationsPage = lazy(() => import('@/pages/NotificationsPage'));
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
 const UserProfilePage = lazy(() => import('@/pages/UserProfilePage'));
+const VerifyEmailPage = lazy(() => import('@/pages/VerifyEmailPage'));
 const AdminPage = lazy(() => import('@/pages/AdminPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
@@ -56,6 +57,12 @@ export const router = createBrowserRouter([
           { path: '/login', element: <LoginPage />, handle: authPage },
           { path: '/register', element: <RegisterPage />, handle: authPage },
         ],
+      },
+
+      // Бүртгүүлсний дараа имэйлийн кодоор баталгаажуулах.
+      {
+        element: <PendingRoute />,
+        children: [{ path: '/verify-email', element: <VerifyEmailPage />, handle: authPage }],
       },
 
       {

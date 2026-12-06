@@ -25,6 +25,14 @@ const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/^(Invalid or expired token|Missing access token)$/, 'Нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү.'],
   [/^User not found$/, 'Хэрэглэгч олдсонгүй.'],
   [/^Account is blocked$/, 'Таны бүртгэлийг админ хаасан байна.'],
+  // имэйл баталгаажуулалт
+  [/^Email is not verified$/, 'Эхлээд имэйлээ баталгаажуулна уу.'],
+  [/^Email is already verified$/, 'Имэйл аль хэдийн баталгаажсан байна.'],
+  [/^Invalid or expired code$/, 'Код буруу эсвэл хугацаа нь дууссан байна.'],
+  [/^Too many attempts, request a new code$/, 'Олон удаа буруу оруулсан тул шинэ код авна уу.'],
+  [/^Please wait (\d+) seconds before requesting a new code$/, (m) => `Шинэ код авахын тулд ${m[1]} секунд хүлээнэ үү.`],
+  [/^Email sending is not configured$/, 'Имэйл илгээх үйлчилгээ серверт тохируулагдаагүй байна.'],
+  [/^Email sending failed$/, 'Имэйл илгээхэд алдаа гарлаа. Дахин оролдоно уу.'],
   [/^Administrators cannot be blocked$/, 'Админ хэрэглэгчийг хаах боломжгүй.'],
   // зураг (Cloudinary)
   [/^Image upload is not configured$/, 'Зураг хадгалах үйлчилгээ серверт тохируулагдаагүй байна.'],
@@ -107,6 +115,7 @@ const VALIDATION: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/must be a string$/, 'Заавал бөглөнө.'],
   [/must be an email$/, 'Имэйл хаяг буруу байна.'],
   [/^phone must be 8–15 digits$/, 'Утасны дугаар 8–15 цифр байна.'],
+  [/^code must be 6 digits$/, '6 оронтой код оруулна уу.'],
   [/^password must contain both letters and digits$/, 'Нууц үг үсэг, тоо хоёуланг агуулна.'],
   [/must be longer than or equal to (\d+) characters$/, (m) => `Хамгийн багадаа ${m[1]} тэмдэгт.`],
   [/must be shorter than or equal to (\d+) characters$/, (m) => `Хамгийн ихдээ ${m[1]} тэмдэгт.`],

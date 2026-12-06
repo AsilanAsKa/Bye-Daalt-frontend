@@ -85,7 +85,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AuthState>(
     () => ({
-      user: token ? (me.data ?? null) : null,
+      user: token && me.data?.emailVerifiedAt ? me.data : null,
+      pendingUser: token && me.data && !me.data.emailVerifiedAt ? me.data : null,
       loading: !!token && me.isPending,
       login: async (input) => startSession(await authApi.login(input)),
       register: async (input) => startSession(await authApi.register(input)),

@@ -61,6 +61,11 @@ export default function RegisterPage() {
         password: form.password,
         ...(form.phone.trim() ? { phone: form.phone.trim() } : {}),
       });
+      if (!user.emailVerifiedAt) {
+        toast.success('Бүртгэл үүслээ. Имэйл рүү тань баталгаажуулах код илгээлээ.');
+        navigate('/verify-email', { replace: true, state: location.state });
+        return;
+      }
       toast.success(`Бүртгэл үүслээ. Тавтай морил, ${user.fullName}!`);
       navigate(redirectTarget(location.state), { replace: true });
     } catch (err) {
@@ -97,7 +102,7 @@ export default function RegisterPage() {
         />
         <div className="flex flex-col gap-2.5">
           <Input
-            label="Нууц үг (8–72 тэмдэгт)"
+            label="Нууц үг (8+ тэмдэгт, үсэг ба тоо)"
             type="password"
             autoComplete="new-password"
             value={form.password}

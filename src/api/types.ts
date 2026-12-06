@@ -60,6 +60,8 @@ export interface User {
   avatarUrl: string | null;
   bio: string | null;
   role: UserRole;
+  /** Имэйлээ кодоор баталгаажуулаагүй бол null — тэр үед зөвхөн `/verify-email` ажиллана. */
+  emailVerifiedAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -99,6 +101,21 @@ export interface MyStats {
   /** Миний илгээсэн хүсэлтүүд. */
   sent: Record<RequestStatus, number>;
   rating: RatingSummary;
+}
+
+/** `GET /auth/verification` */
+export interface VerificationStatus {
+  email: string;
+  verified: boolean;
+  /** Дахин код авах хүртэл үлдсэн секунд. */
+  resendInSeconds: number;
+}
+
+/** `POST /auth/resend-code` */
+export interface ResendCodeResult {
+  email: string;
+  expiresInSeconds: number;
+  resendInSeconds: number;
 }
 
 export interface AuthResult {

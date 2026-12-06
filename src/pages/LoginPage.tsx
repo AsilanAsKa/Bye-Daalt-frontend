@@ -33,6 +33,11 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       const user = await login({ email: email.trim(), password });
+      if (!user.emailVerifiedAt) {
+        // Backend шинэ код илгээсэн (сүүлийн минутад илгээгээгүй бол).
+        navigate('/verify-email', { replace: true, state: location.state });
+        return;
+      }
       toast.success(`Тавтай морил, ${user.fullName}!`);
       navigate(redirectTarget(location.state), { replace: true });
     } catch (err) {
