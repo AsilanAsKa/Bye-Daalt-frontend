@@ -34,6 +34,7 @@ const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/^Email sending is not configured$/, 'Имэйл илгээх үйлчилгээ серверт тохируулагдаагүй байна.'],
   [/^Email sending failed$/, 'Имэйл илгээхэд алдаа гарлаа. Дахин оролдоно уу.'],
   [/^Administrators cannot be blocked$/, 'Админ хэрэглэгчийг хаах боломжгүй.'],
+  [/^Administrators cannot delete their account$/, 'Админ бүртгэлийг устгах боломжгүй.'],
   // зураг (Cloudinary)
   [/^Image upload is not configured$/, 'Зураг хадгалах үйлчилгээ серверт тохируулагдаагүй байна.'],
   [/^Image upload failed$/, 'Зураг хуулахад алдаа гарлаа. Дахин оролдоно уу.'],

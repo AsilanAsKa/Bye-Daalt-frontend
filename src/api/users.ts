@@ -35,3 +35,7 @@ export const getUser = (id: number) => apiData<PublicProfile>(`/users/${id}`);
 /** 🔓 `GET /users/:id/reviews` — хэрэглэгчийн авсан үнэлгээ, шинэ нь эхэндээ. */
 export const getUserReviews = (id: number, page = 1, limit = 20) =>
   apiPage<ReviewWithAuthor>(`/users/${id}/reviews${qs({ page, limit })}`);
+
+/** `DELETE /users/me` `{ password }` — бүртгэл болон холбоотой бүх өгөгдлийг устгана. ADMIN-д 400. */
+export const deleteAccount = (password: string) =>
+  apiData<null>('/users/me', { method: 'DELETE', body: json({ password }) });

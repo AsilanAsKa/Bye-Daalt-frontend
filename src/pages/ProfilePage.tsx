@@ -16,6 +16,7 @@ import { useToast } from '@/components/ui/toast-context';
 import { errorMessage, fieldErrors } from '@/lib/errors';
 import { formatNumber } from '@/lib/format';
 import { passwordError } from '@/lib/password';
+import { DeleteAccountCard } from '@/components/profile/DeleteAccountCard';
 import { ReviewsCard } from '@/components/profile/ReviewsCard';
 
 const PHONE_RE = /^\+?[0-9]{8,15}$/;
@@ -44,6 +45,7 @@ export default function ProfilePage() {
             <PasswordForm />
           </div>
           <ReviewsCard userId={user.id} title="Надад өгсөн үнэлгээ" />
+          {user.role !== 'ADMIN' && <DeleteAccountCard />}
         </div>
       </div>
     </div>
@@ -229,7 +231,7 @@ function PasswordForm() {
         error={errors.currentPassword}
       />
       <Input
-        label="Шинэ нууц үг (8–72)"
+        label="Шинэ нууц үг (8+ тэмдэгт, үсэг ба тоо)"
         type="password"
         autoComplete="new-password"
         value={form.newPassword}
