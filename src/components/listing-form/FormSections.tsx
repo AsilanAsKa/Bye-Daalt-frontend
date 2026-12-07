@@ -249,7 +249,7 @@ export function LocationSection({ values, errors, set }: SectionProps) {
         <Input label="Хаяг" value={values.address} maxLength={255} placeholder="Гудамж, байр" error={errors.address} onChange={(e) => set('address', e.target.value)} />
       </div>
       <div>
-        <div className={`relative overflow-hidden rounded-md border ${errors.latitude ? 'border-danger' : 'border-border'}`}>
+        <div className={`relative isolate overflow-hidden rounded-md border ${errors.latitude ? 'border-danger' : 'border-border'}`}>
           <BaseMap
             className="h-[280px] w-full cursor-crosshair"
             center={hasPoint ? [values.latitude!, values.longitude!] : UB_CENTER}

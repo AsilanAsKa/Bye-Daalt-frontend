@@ -80,7 +80,8 @@ export default function SearchPage() {
     <div className="flex h-[calc(100dvh-73px)] flex-col">
       <FilterBar query={query} update={update} />
 
-      <div className="relative flex min-h-0 flex-1">
+      {/* isolate: газрын зургийн z-[1000] давхаргууд шүүлтүүрийн dropdown-ыг дарахгүй */}
+      <div className="relative isolate flex min-h-0 flex-1">
         {/* ------------------------------------------------ жагсаалт */}
         <section
           className={`min-h-0 w-full overflow-y-auto px-4 pb-28 pt-7 sm:px-6 lg:block lg:w-[52%] lg:pl-6 xl:w-[760px] xl:pl-page xl:pr-7 ${mobileView === 'map' ? 'hidden' : ''}`}

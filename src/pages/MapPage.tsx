@@ -38,7 +38,8 @@ export default function MapPage() {
   return (
     <div className="flex h-[calc(100dvh-73px)] flex-col">
       <FilterBar query={query} update={update} />
-      <div className="relative min-h-0 flex-1">
+      {/* isolate: газрын зургийн z-[1000] давхаргууд шүүлтүүрийн dropdown-ыг дарахгүй */}
+      <div className="relative isolate min-h-0 flex-1">
         <BaseMap className="h-full w-full" zoom={13} onBoundsChange={setBounds}>
           {items.map((p) => {
             const price = listingPrice(p);
